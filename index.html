@@ -17,8 +17,6 @@ body{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 
 h1,h2,h3,.disp{font-family:"Arial Black","Helvetica Neue",Impact,"Hiragino Sans","PingFang TC","Apple SD Gothic Neo","Noto Sans CJK JP",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.02em;margin:0}
 h1{font-size:30px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 h1 .tag{background:var(--acc);color:var(--acc-ink);padding:2px 12px;border-radius:999px;transform:skewX(-12deg);font-size:16px}
-.sub{color:var(--dim);margin:6px 0 16px}
-.sub b{color:var(--text)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .tab{background:var(--panel2);border:2px solid var(--line);color:var(--text);padding:8px 16px;border-radius:999px;cursor:pointer;transform:skewX(-12deg);font:inherit}
 .tab>span{display:inline-block;transform:skewX(12deg)}
@@ -144,7 +142,6 @@ tfoot .sm{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style
       <label class="cur" data-t-title="currency"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5h-5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-5M12 6.5v11"/></svg><span class="vh" data-t="currency"></span><select id="curSel"></select></label>
     </div>
   </header>
-  <p class="sub" id="sub"></p>
 
   <section class="panel step">
     <h2><span class="num">1</span><span data-t="step1"></span></h2>
@@ -207,7 +204,7 @@ const NAMES = {"en": {"ik": "Inter-Knot Membership", "bpG": "Growth Plan", "bpP"
 const T = {
   en: {
     langName: "English", title: "Filmgoer Planner", tag: "ZZZ 3.4", docTitle: "ZZZ 3.4 Filmgoer Thank-You Gift Calculator",
-    sub: "Ticket stubs from purchases after the 3.4 update until {end}, capped at 15,000. Bonus Monochrome never counts toward stubs. Value is in pulls (160 Monochrome, Polychrome or one Encrypted Master Tape each; standard Master Tapes don't count).",
+   
     language: "Language", currency: "Currency",
     step1: "Choose the milestone you want to achieve", step2: "Set your status and what you've already bought", step3: "Your optimal purchase route",
     catPass: "Status & passes", notePass: "Tap a City Fund card if you already bought it this version so it isn't suggested again.",
@@ -219,7 +216,7 @@ const T = {
     notBought: "Not bought", bought: "Bought", boughtOf: "Bought {a}/{b}", limitTap: "Limit {n}, tap to count",
    
     thBuy: "Buy", thQty: "Qty", thPrice: "Price", thStubs: "Stubs", thPulls: "Pulls", total: "Total",
-    ikPickLabel: "Inter-Knot", today: "max today", preferLimited: "Prefer limited-time packs", countStd: "Count standard Master Tapes", alternatives: "Alternatives", rewardsRoute: "Rewards on this route", cheapest: "cheapest", best: "best value", tagMono: "most Monochrome", legPulls: "Limited pulls", legMono: "Monochrome", legStd: "Standard pulls", legIk: "Inter-Knot", tapeCredit: "Tape icons come from the game-data extracts on genshin-builds.com.", effNote: "The % on each card is its limited-banner pulls per spend, with Monochrome ×60 at no bonus as 100%. Standard Master Tapes are left out.",
+    ikPickLabel: "Inter-Knot to purchase", today: "max today", preferLimited: "Prefer limited-time packs", countStd: "Count standard Master Tapes", alternatives: "Alternatives", rewardsRoute: "Rewards on this route", cheapest: "cheapest", best: "best value", tagMono: "most Monochrome", legPulls: "Limited pulls", legMono: "Monochrome", legStd: "Standard pulls", legIk: "Inter-Knot", tapeCredit: "Tape icons come from the game-data extracts on genshin-builds.com.", effNote: "The % on each card is its limited-banner pulls per spend, with Monochrome ×60 at no bonus as 100%. Standard Master Tapes are left out.",
     reached: "reached", outOfReach: "out of reach", from: "from {p}",
     unlocked: "You're at {n} stubs: {r} is already unlocked.", noRoute: "Nothing in the shop reaches {t} stubs from {n}.",
     notes: {ik: "300 now + 90/day", bpG: "680 Polychrome + 4 Encrypted Master Tapes (maxed track)", bpP: "880 Polychrome + 4 Encrypted Master Tapes (maxed track)", bpU: "+200 Polychrome, +10 levels", gWel: "2 Master Tapes + A-Rank W-Engine", gDaw: "240 Monochrome + 760 Polychrome over 10 logins", gSin: "5 Master Tapes", gFav: "5 Master + 5 Encrypted Master Tapes", gExc: "10 Encrypted Master Tapes", gGra: "10 Encrypted Master Tapes + 10,000 Dennies"},
@@ -228,7 +225,7 @@ const T = {
   },
   ja: {
     langName: "日本語", title: "上映御礼プランナー", tag: "ゼンゼロ 3.4", docTitle: "ゼンゼロ 3.4 上映御礼 計算ツール",
-    sub: "Ver.3.4アップデート後から{end}までの購入で記念チケットを獲得（上限15,000枚）。ボーナスのモノクロームはカウントされません。価値は回数で換算（モノクローム・ポリクローム160、または暗号化マスターテープ1本＝1回。恒常用のマスターテープは含みません）。",
+   
     language: "言語", currency: "通貨",
     step1: "目標の報酬を選ぶ", step2: "現在の状況と購入済みの商品を設定", step3: "最適な購入ルート",
     catPass: "状況・パス", notePass: "今バージョンで購入済みのエリーファンドはタップすると、候補から外れます。",
@@ -240,7 +237,7 @@ const T = {
     notBought: "未購入", bought: "購入済み", boughtOf: "購入済み {a}/{b}", limitTap: "上限{n}回・タップで加算",
    
     thBuy: "購入", thQty: "数量", thPrice: "価格", thStubs: "記念チケット", thPulls: "回数", total: "合計",
-    ikPickLabel: "会員権", today: "本日上限", preferLimited: "期間限定パックを優先", countStd: "恒常マスターテープも数える", alternatives: "他の候補", rewardsRoute: "このルートの報酬", cheapest: "最安", best: "コスパ最良", tagMono: "モノクローム最多", legPulls: "限定回数", legMono: "モノクローム", legStd: "恒常回数", legIk: "会員権", tapeCredit: "テープのアイコンはgenshin-builds.comのゲームデータ抽出によるものです。", effNote: "カード右上の%は、限定調律に使える回数の購入額あたりの効率です（ボーナスなしのモノクローム×60＝100%）。恒常用マスターテープは含みません。",
+    ikPickLabel: "購入する会員権", today: "本日上限", preferLimited: "期間限定パックを優先", countStd: "恒常マスターテープも数える", alternatives: "他の候補", rewardsRoute: "このルートの報酬", cheapest: "最安", best: "コスパ最良", tagMono: "モノクローム最多", legPulls: "限定回数", legMono: "モノクローム", legStd: "恒常回数", legIk: "会員権", tapeCredit: "テープのアイコンはgenshin-builds.comのゲームデータ抽出によるものです。", effNote: "カード右上の%は、限定調律に使える回数の購入額あたりの効率です（ボーナスなしのモノクローム×60＝100%）。恒常用マスターテープは含みません。",
     reached: "達成済み", outOfReach: "届きません", from: "{p}〜",
     unlocked: "記念チケット{n}枚：{r}は獲得済みです。", noRoute: "{n}枚から{t}枚に届く組み合わせがありません。",
     notes: {ik: "即時300＋毎日90", bpG: "ポリクローム680＋暗号化マスターテープ×4（報酬完走時）", bpP: "ポリクローム880＋暗号化マスターテープ×4（報酬完走時）", bpU: "ポリクローム+200・+10レベル", gWel: "マスターテープ×2＋A級音動機", gDaw: "10日ログインでモノクローム240＋ポリクローム760", gSin: "マスターテープ×5", gFav: "マスターテープ×5＋暗号化マスターテープ×5", gExc: "暗号化マスターテープ×10", gGra: "暗号化マスターテープ×10＋ディニー×10,000"},
@@ -249,7 +246,7 @@ const T = {
   },
   ko: {
     langName: "한국어", title: "시사회 답례 플래너", tag: "젠레스 3.4", docTitle: "젠레스 3.4 시사회 답례 계산기",
-    sub: "3.4 업데이트 이후부터 {end}까지 구매 시 기념 티켓 스텁 획득 (최대 15,000개). 보너스 모노크롬은 집계되지 않습니다. 가치는 뽑기 횟수로 환산 (모노크롬·폴리크롬 160 또는 암호화 마스터 테이프 1개 = 1회, 상시용 마스터 테이프는 제외).",
+   
     language: "언어", currency: "통화",
     step1: "목표 보상 선택", step2: "현재 상태와 구매한 상품 설정", step3: "최적 구매 루트",
     catPass: "상태 & 패스", notePass: "이번 버전에 이미 구매한 리두 펀드는 탭하면 추천에서 제외됩니다.",
@@ -261,7 +258,7 @@ const T = {
     notBought: "미구매", bought: "구매함", boughtOf: "구매 {a}/{b}", limitTap: "최대 {n}회, 탭하여 추가",
    
     thBuy: "구매", thQty: "수량", thPrice: "가격", thStubs: "스텁", thPulls: "횟수", total: "합계",
-    ikPickLabel: "회원", today: "오늘 최대", preferLimited: "기간 한정 패키지 우선", countStd: "상시 마스터 테이프 포함", alternatives: "다른 후보", rewardsRoute: "이 루트의 보상", cheapest: "최저가", best: "가성비 최고", tagMono: "모노크롬 최다", legPulls: "한정 횟수", legMono: "모노크롬", legStd: "상시 횟수", legIk: "회원", tapeCredit: "테이프 아이콘은 genshin-builds.com의 게임 데이터 추출본에서 가져왔습니다.", effNote: "카드 오른쪽 위 %는 한정 조율에 쓸 수 있는 뽑기 수의 지출 대비 효율입니다 (보너스 없는 모노크롬 x60 = 100%). 상시용 마스터 테이프는 제외합니다.",
+    ikPickLabel: "구매할 회원", today: "오늘 최대", preferLimited: "기간 한정 패키지 우선", countStd: "상시 마스터 테이프 포함", alternatives: "다른 후보", rewardsRoute: "이 루트의 보상", cheapest: "최저가", best: "가성비 최고", tagMono: "모노크롬 최다", legPulls: "한정 횟수", legMono: "모노크롬", legStd: "상시 횟수", legIk: "회원", tapeCredit: "테이프 아이콘은 genshin-builds.com의 게임 데이터 추출본에서 가져왔습니다.", effNote: "카드 오른쪽 위 %는 한정 조율에 쓸 수 있는 뽑기 수의 지출 대비 효율입니다 (보너스 없는 모노크롬 x60 = 100%). 상시용 마스터 테이프는 제외합니다.",
     reached: "달성", outOfReach: "도달 불가", from: "{p}부터",
     unlocked: "스텁 {n}개: {r} 이미 달성했습니다.", noRoute: "{n}개에서 {t}개에 도달하는 조합이 없습니다.",
     notes: {ik: "즉시 300 + 매일 90", bpG: "폴리크롬 680 + 암호화 마스터 테이프 x4 (보상 완주 시)", bpP: "폴리크롬 880 + 암호화 마스터 테이프 x4 (보상 완주 시)", bpU: "폴리크롬 +200, +10레벨", gWel: "마스터 테이프 x2 + A급 W-엔진", gDaw: "10일 로그인 시 모노크롬 240 + 폴리크롬 760", gSin: "마스터 테이프 x5", gFav: "마스터 테이프 x5 + 암호화 마스터 테이프 x5", gExc: "암호화 마스터 테이프 x10", gGra: "암호화 마스터 테이프 x10 + 디니 x10,000"},
@@ -270,7 +267,7 @@ const T = {
   },
   "zh-TW": {
     langName: "繁體中文", title: "點映返禮規劃", tag: "絕區零 3.4", docTitle: "絕區零 3.4 點映返禮 計算器",
-    sub: "3.4版本更新後至{end}期間儲值可獲得紀念票根（上限15,000）。額外贈送的菲林底片不計入。價值以抽數換算（菲林底片／菲林160或加密母帶1張＝1抽；常駐用原裝母帶不計入）。",
+   
     language: "語言", currency: "幣別",
     step1: "選擇目標獎勵", step2: "設定目前狀態與已購買商品", step3: "最佳購買路線",
     catPass: "狀態與通行證", notePass: "本版本已購買的麗都城募請點選，便不會再推薦。",
@@ -282,7 +279,7 @@ const T = {
     notBought: "未購買", bought: "已購買", boughtOf: "已購買 {a}/{b}", limitTap: "上限{n}次，點選計數",
    
     thBuy: "購買", thQty: "數量", thPrice: "價格", thStubs: "票根", thPulls: "抽數", total: "合計",
-    ikPickLabel: "會員", today: "今日上限", preferLimited: "優先限時禮包", countStd: "計入常駐原裝母帶", alternatives: "其他方案", rewardsRoute: "此路線的獎勵", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽數", legMono: "菲林底片", legStd: "常駐抽數", legIk: "會員", tapeCredit: "母帶圖示取自genshin-builds.com的遊戲資料擷取。", effNote: "卡片右上角的%為可用於限定調頻的抽數相對花費的效率（無加贈的菲林底片×60＝100%），不計常駐用原裝母帶。",
+    ikPickLabel: "購買會員數", today: "今日上限", preferLimited: "優先限時禮包", countStd: "計入常駐原裝母帶", alternatives: "其他方案", rewardsRoute: "此路線的獎勵", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽數", legMono: "菲林底片", legStd: "常駐抽數", legIk: "會員", tapeCredit: "母帶圖示取自genshin-builds.com的遊戲資料擷取。", effNote: "卡片右上角的%為可用於限定調頻的抽數相對花費的效率（無加贈的菲林底片×60＝100%），不計常駐用原裝母帶。",
     reached: "已達成", outOfReach: "無法達成", from: "{p}起",
     unlocked: "已有{n}紀念票根：{r}已解鎖。", noRoute: "從{n}無法湊到{t}紀念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋加密母帶×4（獎勵全領）", bpP: "菲林880＋加密母帶×4（獎勵全領）", bpU: "菲林+200，+10級", gWel: "原裝母帶×2＋A級音擎", gDaw: "登入10天得菲林底片240＋菲林760", gSin: "原裝母帶×5", gFav: "原裝母帶×5＋加密母帶×5", gExc: "加密母帶×10", gGra: "加密母帶×10＋丁尼×10,000"},
@@ -291,7 +288,7 @@ const T = {
   },
   "zh-CN": {
     langName: "简体中文", title: "点映返礼规划", tag: "绝区零 3.4", docTitle: "绝区零 3.4 点映返礼 计算器",
-    sub: "3.4版本更新后至{end}期间充值可获得纪念票根（上限15,000）。额外赠送的菲林底片不计入。价值以抽数换算（菲林底片／菲林160或加密母带1张＝1抽；常驻用原装母带不计入）。",
+   
     language: "语言", currency: "币种",
     step1: "选择目标奖励", step2: "设置当前状态与已购商品", step3: "最佳购买路线",
     catPass: "状态与通行证", notePass: "本版本已购买的丽都城募请点选，便不会再推荐。",
@@ -303,7 +300,7 @@ const T = {
     notBought: "未购买", bought: "已购买", boughtOf: "已购买 {a}/{b}", limitTap: "上限{n}次，点选计数",
    
     thBuy: "购买", thQty: "数量", thPrice: "价格", thStubs: "票根", thPulls: "抽数", total: "合计",
-    ikPickLabel: "会员", today: "今日上限", preferLimited: "优先限时礼包", countStd: "计入常驻原装母带", alternatives: "其他方案", rewardsRoute: "此路线的奖励", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽数", legMono: "菲林底片", legStd: "常驻抽数", legIk: "会员", tapeCredit: "母带图标取自genshin-builds.com的游戏数据提取。", effNote: "卡片右上角的%为可用于限定调频的抽数相对花费的效率（无加赠的菲林底片×60＝100%），不计常驻用原装母带。",
+    ikPickLabel: "购买会员数", today: "今日上限", preferLimited: "优先限时礼包", countStd: "计入常驻原装母带", alternatives: "其他方案", rewardsRoute: "此路线的奖励", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽数", legMono: "菲林底片", legStd: "常驻抽数", legIk: "会员", tapeCredit: "母带图标取自genshin-builds.com的游戏数据提取。", effNote: "卡片右上角的%为可用于限定调频的抽数相对花费的效率（无加赠的菲林底片×60＝100%），不计常驻用原装母带。",
     reached: "已达成", outOfReach: "无法达成", from: "{p}起",
     unlocked: "已有{n}纪念票根：{r}已解锁。", noRoute: "从{n}无法凑到{t}纪念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋加密母带×4（奖励全领）", bpP: "菲林880＋加密母带×4（奖励全领）", bpU: "菲林+200，+10级", gWel: "原装母带×2＋A级音擎", gDaw: "登录10天得菲林底片240＋菲林760", gSin: "原装母带×5", gFav: "原装母带×5＋加密母带×5", gExc: "加密母带×10", gGra: "加密母带×10＋丁尼×10,000"},
@@ -393,7 +390,6 @@ function applyLang(){
   document.getElementById("root").lang = state.lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-t-title]").forEach(el => el.title = t(el.dataset.tTitle));
-  document.getElementById("sub").textContent = t("sub", {end: "2027-01-13 06:59 JST"});
   document.getElementById("foot").textContent = `${t("foot")}\n${t("effNote")}\n${t("tapeCredit")}`;
   document.getElementById("ikName").textContent = NAMES[state.lang].ik;
   document.getElementById("ikStubs").textContent = t("stubs", {n: fmt(byId.ik.stubs)});
