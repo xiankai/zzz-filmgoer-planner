@@ -772,7 +772,8 @@ function renderResult(need, earned){
   if(!state.plans.length){ el.innerHTML = `<div class="empty">${t("noRoute", {t: fmt(state.target), n: fmt(earned)})}</div>`; return; }
   const p = state.plans[state.selected];
   const total = Math.min(15000, earned + p.stubs);
-  const rows = p.lines.flatMap(splitDouble).map(l => `<tr><td>${itemName(l.it)}${l.doubled ? ` <span style="color:var(--hot)">${t("double")}</span>` : ""}</td>
+  const pullsPerSpend = l => l.value / (l.it.price * l.q);
+  const rows = p.lines.flatMap(splitDouble).sort((a, b) => pullsPerSpend(b) - pullsPerSpend(a)).map(l => `<tr><td>${itemName(l.it)}${l.doubled ? ` <span style="color:var(--hot)">${t("double")}</span>` : ""}</td>
     <td class="r">${l.q}</td><td class="r">${money(l.it.price * l.q)}</td><td class="r">${fmt(l.it.stubs * l.q)}</td><td class="r">${pulls(l.value)}</td><td class="r eff-cell">${rateText(l.value, l.it.price * l.q)}</td></tr>`).join("");
   const alts = state.plans.map((x,i) => {
     const badges = `<span class="tags">${x.tags.map(tag => `<span class="badge ${TAG_STYLE[tag].cls}">${t(TAG_STYLE[tag].label)}</span>`).join("")}</span>`;
