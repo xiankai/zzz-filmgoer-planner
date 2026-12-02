@@ -108,6 +108,9 @@ tfoot .sm{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style
 .badge{font-size:11px;border-radius:999px;padding:2px 8px;background:#2f2f34;white-space:nowrap}
 .badge.best{background:var(--acc);color:var(--acc-ink)}
 .badge.cheap{background:var(--cyan);color:#111}
+.badge.few-ik{background:var(--hot);color:#111}
+.badge.mono{background:#c9b6ff;color:#111}
+.alt .tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
 .sec{font-size:13px;margin:16px 0 8px;color:var(--acc)}
 .rewards{display:flex;flex-direction:column;gap:5px}
 .rw{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--dim)}
@@ -201,10 +204,10 @@ const T = {
     notBought: "Not bought", bought: "Bought", boughtOf: "Bought {a}/{b}", limitTap: "Limit {n}, tap to count",
     bestValue: "Best value", lowestSpend: "Lowest spend",
     thBuy: "Buy", thQty: "Qty", thPrice: "Price", thStubs: "Stubs", thPulls: "Pulls", total: "Total",
-    alternatives: "Alternatives", rewardsRoute: "Rewards on this route", cheapest: "cheapest", best: "best value",
+    alternatives: "Alternatives", rewardsRoute: "Rewards on this route", cheapest: "cheapest", best: "best value", tagFewIk: "fewest Inter-Knot", tagMono: "most Monochrome", altIk: "Inter-Knot ×{n}", altMono: "{n} Monochrome",
     reached: "reached", outOfReach: "out of reach", from: "from {p}",
     unlocked: "You're at {n} stubs: {r} is already unlocked.", noRoute: "Nothing in the shop reaches {t} stubs from {n}.",
-    notes: {ik: "300 now + 90/day", bpG: "680 Polychrome + track", bpP: "880 Polychrome + track", bpU: "+200 Polychrome, +10 levels", gWel: "2 tapes + A-Rank W-Engine", gDaw: "240 Monochrome + 760 Polychrome over 10 logins", gSin: "5 Master Tapes", gFav: "5 Master + 5 Encrypted Master Tapes", gExc: "10 Encrypted Master Tapes", gGra: "10 Encrypted Master Tapes + 10,000 Dennies"},
+    notes: {ik: "300 now + 90/day", bpG: "680 Polychrome + track", bpP: "880 Polychrome + track", bpU: "+200 Polychrome, +10 levels", gWel: "2 Master Tapes + A-Rank W-Engine", gDaw: "240 Monochrome + 760 Polychrome over 10 logins", gSin: "5 Master Tapes", gFav: "5 Master + 5 Encrypted Master Tapes", gExc: "10 Encrypted Master Tapes", gGra: "10 Encrypted Master Tapes + 10,000 Dennies"},
     tiers: [["Ether Battery ×2", "Ether Battery ×2"], ["Tuning Calibrator", "Tuning Calibrator ×1"], ["Proxy accessories", "Proxy accessories"], ["Resonating Core ×2", "Resonating Core ×2"], ["S-Rank W-Engine", "Pick 1 limited S-Rank W-Engine"], ["S-Rank Agent", "Pick 1 limited S-Rank Agent"], ["Sunbringer cosmetics", "Sunbringer wallpaper, theme, namecard"]],
     foot: "Prices, Monochrome bonuses and the Premium Plan discount come from the official HoYoverse Top-Up Center (fetched 2026-12-02), which supports these 20 currencies.\nApp-store prices on iOS and Android can differ, and web purchases count toward the event once you log in to receive them.\nCurrency follows your timezone and language follows your browser until you choose.\nGift contents and limits come from the official 3.4 store notice.\nEncrypted Master Tapes in the City Fund track aren't counted in its value.\nEncore Invitation (returning players) and Hollow Foray Supply (new accounts) are left out.\nPack icons come from the Top-Up Center and the event art from the official 3.4 notice on zenless.hoyoverse.com; all game assets belong to HoYoverse.\nUnofficial fan tool, built with Claude Code.",
   },
@@ -222,10 +225,10 @@ const T = {
     notBought: "未購入", bought: "購入済み", boughtOf: "購入済み {a}/{b}", limitTap: "上限{n}回・タップで加算",
     bestValue: "コスパ重視", lowestSpend: "最安",
     thBuy: "購入", thQty: "数量", thPrice: "価格", thStubs: "記念チケット", thPulls: "回数", total: "合計",
-    alternatives: "他の候補", rewardsRoute: "このルートの報酬", cheapest: "最安", best: "コスパ最良",
+    alternatives: "他の候補", rewardsRoute: "このルートの報酬", cheapest: "最安", best: "コスパ最良", tagFewIk: "会員権最少", tagMono: "モノクローム最多", altIk: "会員権×{n}", altMono: "モノクローム{n}",
     reached: "達成済み", outOfReach: "届きません", from: "{p}〜",
     unlocked: "記念チケット{n}枚：{r}は獲得済みです。", noRoute: "{n}枚から{t}枚に届く組み合わせがありません。",
-    notes: {ik: "即時300＋毎日90", bpG: "ポリクローム680＋報酬", bpP: "ポリクローム880＋報酬", bpU: "ポリクローム+200・+10レベル", gWel: "テープ2本＋A級音動機", gDaw: "10日ログインでモノクローム240＋ポリクローム760", gSin: "マスターテープ×5", gFav: "マスターテープ×5＋暗号化マスターテープ×5", gExc: "暗号化マスターテープ×10", gGra: "暗号化マスターテープ×10＋ディニー×10,000"},
+    notes: {ik: "即時300＋毎日90", bpG: "ポリクローム680＋報酬", bpP: "ポリクローム880＋報酬", bpU: "ポリクローム+200・+10レベル", gWel: "マスターテープ×2＋A級音動機", gDaw: "10日ログインでモノクローム240＋ポリクローム760", gSin: "マスターテープ×5", gFav: "マスターテープ×5＋暗号化マスターテープ×5", gExc: "暗号化マスターテープ×10", gGra: "暗号化マスターテープ×10＋ディニー×10,000"},
     tiers: [["エーテル電池×2", "エーテル電池×2"], ["調律チューナー", "調律チューナー×1"], ["プロキシアクセサリー", "プロキシアクセサリー"], ["共振ガジェット×2", "共振ガジェット×2"], ["S級音動機", "限定S級音動機を1つ選択"], ["S級エージェント", "限定S級エージェントを1人選択"], ["サンブリンガー着せ替え", "サンブリンガーのライブ壁紙・着せ替え・名刺"]],
     foot: "価格・モノクロームのボーナス・プレミアムプランの割引は、HoYoverse公式チャージセンター（2026-12-02取得、20通貨対応）によるものです。\niOS・Androidのストア価格は異なる場合があります。\nゲーム外チャージは、ゲームにログインして反映された時点でカウントされます。\n通貨はタイムゾーン、言語はブラウザ設定から自動選択されます（選択すると固定）。\nギフトの内容と購入上限は3.4公式ストアのお知らせによります。\nエリーファンド報酬の暗号化マスターテープは価値に含めていません。\n復帰者限定・新規限定の商品は除外しています。\nパックのアイコンはチャージセンター、イベント画像はzenless.hoyoverse.comの3.4公式お知らせから取得しています。\nゲーム素材の権利はHoYoverseに帰属します。\n非公式のファンツールで、Claude Codeで作成しました。",
   },
@@ -243,10 +246,10 @@ const T = {
     notBought: "미구매", bought: "구매함", boughtOf: "구매 {a}/{b}", limitTap: "최대 {n}회, 탭하여 추가",
     bestValue: "가성비 우선", lowestSpend: "최저 지출",
     thBuy: "구매", thQty: "수량", thPrice: "가격", thStubs: "스텁", thPulls: "횟수", total: "합계",
-    alternatives: "다른 후보", rewardsRoute: "이 루트의 보상", cheapest: "최저가", best: "가성비 최고",
+    alternatives: "다른 후보", rewardsRoute: "이 루트의 보상", cheapest: "최저가", best: "가성비 최고", tagFewIk: "회원 최소", tagMono: "모노크롬 최다", altIk: "회원 x{n}", altMono: "모노크롬 {n}",
     reached: "달성", outOfReach: "도달 불가", from: "{p}부터",
     unlocked: "스텁 {n}개: {r} 이미 달성했습니다.", noRoute: "{n}개에서 {t}개에 도달하는 조합이 없습니다.",
-    notes: {ik: "즉시 300 + 매일 90", bpG: "폴리크롬 680 + 보상", bpP: "폴리크롬 880 + 보상", bpU: "폴리크롬 +200, +10레벨", gWel: "테이프 2개 + A급 W-엔진", gDaw: "10일 로그인 시 모노크롬 240 + 폴리크롬 760", gSin: "마스터 테이프 x5", gFav: "마스터 테이프 x5 + 암호화 마스터 테이프 x5", gExc: "암호화 마스터 테이프 x10", gGra: "암호화 마스터 테이프 x10 + 디니 x10,000"},
+    notes: {ik: "즉시 300 + 매일 90", bpG: "폴리크롬 680 + 보상", bpP: "폴리크롬 880 + 보상", bpU: "폴리크롬 +200, +10레벨", gWel: "마스터 테이프 x2 + A급 W-엔진", gDaw: "10일 로그인 시 모노크롬 240 + 폴리크롬 760", gSin: "마스터 테이프 x5", gFav: "마스터 테이프 x5 + 암호화 마스터 테이프 x5", gExc: "암호화 마스터 테이프 x10", gGra: "암호화 마스터 테이프 x10 + 디니 x10,000"},
     tiers: [["에테르 배터리 x2", "에테르 배터리 x2"], ["조율 튜너", "조율 튜너 x1"], ["로프꾼 액세서리", "로프꾼 액세서리"], ["공진 코어 장치 x2", "공진 코어 장치 x2"], ["S급 W-엔진", "한정 S급 W-엔진 1개 선택"], ["S급 에이전트", "한정 S급 에이전트 1명 선택"], ["태양을 가져온 자 꾸미기", "태양을 가져온 자 배경화면·테마·명함"]],
     foot: "가격, 모노크롬 보너스, 프리미엄 플랜 할인은 HoYoverse 공식 충전 센터 기준입니다 (2026-12-02 조회, 20개 통화 지원).iOS·Android 스토어 가격은 다를 수 있으며, 게임 외 충전은 게임에 로그인해 지급된 후 집계됩니다.\n통화는 시간대, 언어는 브라우저 설정으로 자동 선택됩니다 (직접 선택하면 고정).\n선물 구성과 구매 제한은 3.4 공식 상점 공지 기준입니다.\n리두 펀드 보상의 암호화 마스터 테이프는 가치에 포함하지 않았습니다.\n복귀자·신규 전용 상품은 제외했습니다.\n패키지 아이콘은 충전 센터, 이벤트 이미지는 zenless.hoyoverse.com의 3.4 공식 공지에서 가져왔으며 게임 에셋의 권리는 HoYoverse에 있습니다.\n비공식 팬 도구이며 Claude Code로 제작했습니다.",
   },
@@ -264,10 +267,10 @@ const T = {
     notBought: "未購買", bought: "已購買", boughtOf: "已購買 {a}/{b}", limitTap: "上限{n}次，點選計數",
     bestValue: "最划算", lowestSpend: "最低花費",
     thBuy: "購買", thQty: "數量", thPrice: "價格", thStubs: "票根", thPulls: "抽數", total: "合計",
-    alternatives: "其他方案", rewardsRoute: "此路線的獎勵", cheapest: "最便宜", best: "最划算",
+    alternatives: "其他方案", rewardsRoute: "此路線的獎勵", cheapest: "最便宜", best: "最划算", tagFewIk: "會員最少", tagMono: "菲林底片最多", altIk: "會員×{n}", altMono: "菲林底片{n}",
     reached: "已達成", outOfReach: "無法達成", from: "{p}起",
     unlocked: "已有{n}紀念票根：{r}已解鎖。", noRoute: "從{n}無法湊到{t}紀念票根。",
-    notes: {ik: "立即300＋每日90", bpG: "菲林680＋獎勵", bpP: "菲林880＋獎勵", bpU: "菲林+200，+10級", gWel: "母帶2張＋A級音擎", gDaw: "登入10天得菲林底片240＋菲林760", gSin: "原裝母帶×5", gFav: "原裝母帶×5＋加密母帶×5", gExc: "加密母帶×10", gGra: "加密母帶×10＋丁尼×10,000"},
+    notes: {ik: "立即300＋每日90", bpG: "菲林680＋獎勵", bpP: "菲林880＋獎勵", bpU: "菲林+200，+10級", gWel: "原裝母帶×2＋A級音擎", gDaw: "登入10天得菲林底片240＋菲林760", gSin: "原裝母帶×5", gFav: "原裝母帶×5＋加密母帶×5", gExc: "加密母帶×10", gGra: "加密母帶×10＋丁尼×10,000"},
     tiers: [["以太電池×2", "以太電池×2"], ["調律校音器", "調律校音器×1"], ["繩匠飾品", "繩匠飾品"], ["諧振核心儀×2", "諧振核心儀×2"], ["S級音擎", "自選限定S級音擎1個"], ["S級代理人", "自選限定S級代理人1位"], ["挽晝裝扮", "挽晝動態桌布·主題·名片"]],
     foot: "價格、菲林底片加贈與典藏計劃折扣取自HoYoverse官方儲值中心（2026-12-02取得，支援20種幣別）。\niOS與Android商店價格可能不同；遊戲外儲值需登入遊戲到帳後才會計入。\n幣別依時區、語言依瀏覽器自動選擇（手動選擇後固定）。\n禮盒內容與限購依3.4官方商店公告。\n麗都城募獎勵中的加密母帶未計入價值。\n回歸與新玩家限定商品不列入。\n禮包圖示取自儲值中心，活動圖片取自zenless.hoyoverse.com的3.4官方公告；遊戲素材版權歸HoYoverse所有。\n非官方粉絲工具，使用Claude Code製作。",
   },
@@ -285,10 +288,10 @@ const T = {
     notBought: "未购买", bought: "已购买", boughtOf: "已购买 {a}/{b}", limitTap: "上限{n}次，点选计数",
     bestValue: "最划算", lowestSpend: "最低花费",
     thBuy: "购买", thQty: "数量", thPrice: "价格", thStubs: "票根", thPulls: "抽数", total: "合计",
-    alternatives: "其他方案", rewardsRoute: "此路线的奖励", cheapest: "最便宜", best: "最划算",
+    alternatives: "其他方案", rewardsRoute: "此路线的奖励", cheapest: "最便宜", best: "最划算", tagFewIk: "会员最少", tagMono: "菲林底片最多", altIk: "会员×{n}", altMono: "菲林底片{n}",
     reached: "已达成", outOfReach: "无法达成", from: "{p}起",
     unlocked: "已有{n}纪念票根：{r}已解锁。", noRoute: "从{n}无法凑到{t}纪念票根。",
-    notes: {ik: "立即300＋每日90", bpG: "菲林680＋奖励", bpP: "菲林880＋奖励", bpU: "菲林+200，+10级", gWel: "母带2张＋A级音擎", gDaw: "登录10天得菲林底片240＋菲林760", gSin: "原装母带×5", gFav: "原装母带×5＋加密母带×5", gExc: "加密母带×10", gGra: "加密母带×10＋丁尼×10,000"},
+    notes: {ik: "立即300＋每日90", bpG: "菲林680＋奖励", bpP: "菲林880＋奖励", bpU: "菲林+200，+10级", gWel: "原装母带×2＋A级音擎", gDaw: "登录10天得菲林底片240＋菲林760", gSin: "原装母带×5", gFav: "原装母带×5＋加密母带×5", gExc: "加密母带×10", gGra: "加密母带×10＋丁尼×10,000"},
     tiers: [["以太电池×2", "以太电池×2"], ["调律校音器", "调律校音器×1"], ["绳匠饰品", "绳匠饰品"], ["谐振核心仪×2", "谐振核心仪×2"], ["S级音擎", "自选限定S级音擎1个"], ["S级代理人", "自选限定S级代理人1位"], ["挽昼装扮", "挽昼动态壁纸·主题·名片"]],
     foot: "价格、菲林底片加赠与典藏计划折扣取自HoYoverse官方充值中心（2026-12-02获取，支持20种币种）。\niOS与Android商店价格可能不同；游戏外充值需登录游戏到账后才会计入。\n币种按时区、语言按浏览器自动选择（手动选择后固定）。\n礼盒内容与限购依3.4官方商店公告。\n丽都城募奖励中的加密母带未计入价值。\n回归与新玩家限定商品不列入。\n礼包图标取自充值中心，活动图片取自zenless.hoyoverse.com的3.4官方公告；游戏素材版权归HoYoverse所有。\n非官方粉丝工具，使用Claude Code制作。",
   },
@@ -307,7 +310,7 @@ const ITEMS = [
   {id:"m6480", cat:"mono", stubs:6480, value:6480, repeatBonus:1600, max:3},
   {id:"gGra", cat:"gift", shelf:"limited", stubs:980, value:1600, limit:2, eventOnly:true, perk:1},
   {id:"gDaw", cat:"gift", shelf:"limited", stubs:240, value:1000, limit:1, eventOnly:true},
-  {id:"gWel", cat:"gift", shelf:"permanent", stubs:60, value:320, limit:1},
+  {id:"gWel", cat:"gift", shelf:"permanent", stubs:60, value:0, limit:1},
   {id:"gSin", cat:"gift", shelf:"permanent", stubs:300, value:0, limit:1},
   {id:"gFav", cat:"gift", shelf:"permanent", stubs:680, value:800, limit:1},
   {id:"gExc", cat:"gift", shelf:"permanent", stubs:980, value:1600, limit:1},
@@ -488,9 +491,7 @@ function costTable(items, maxNeed){
 function solve(need, items, floor){
   if(need <= 0 || floor === Infinity) return [];
   const limit = floor * 1.2 + byId.m300.price * 2.5;
-  const score = state.rank === "cheap"
-    ? (cost, value) => -cost + value / 1e7
-    : (cost, value) => value / cost - cost * 1e-9;
+  const main = STRATEGIES.find(s => s.key === state.rank);
   const sorted = [...items].sort((a,b) => b.stubs - a.stubs);
   const qty = new Array(sorted.length).fill(0);
   const idx = id => sorted.findIndex(i => i.id === id);
@@ -515,19 +516,29 @@ function solve(need, items, floor){
     bound[i] = dp;
   }
 
-  const ranksAbove = (a, b) => a.sc !== b.sc ? a.sc > b.sc : a.perk > b.perk;
+  const best = {};
   function record(stubs, cost, value, minUnit){
     const g = iG >= 0 ? qty[iG] : 0, p = iP >= 0 ? qty[iP] : 0, u = iU >= 0 ? qty[iU] : 0;
     if(g && p) return;
     if(u && !g && !growthOwned) return;
     if(stubs - minUnit >= need) return;
-    const sc = score(cost, value);
-    const perk = sorted.reduce((t, it, i) => t + (it.perk || 0) * qty[i], 0);
-    if(top.length === TOP_K && !ranksAbove({sc, perk}, top[TOP_K - 1])) return;
-    const lines = [];
-    sorted.forEach((it,i) => { if(qty[i]) lines.push({it, q:qty[i], value:valueFor(it, qty[i])}); });
-    top.push({sc, perk, price:cost, stubs, value, lines});
-    top.sort((a,b) => ranksAbove(a, b) ? -1 : ranksAbove(b, a) ? 1 : 0);
+    const plan = {price:cost, stubs, value, perk:0, ik:0, mono:0};
+    sorted.forEach((it, i) => {
+      if(!qty[i]) return;
+      plan.perk += (it.perk || 0) * qty[i];
+      if(it.id === "ik") plan.ik = qty[i];
+      if(it.cat === "mono") plan.mono += valueFor(it, qty[i]);
+    });
+    const winsFor = STRATEGIES.filter(s => !best[s.key] || beats(rankKey(s, plan), best[s.key].key));
+    const mainKey = rankKey(main, plan);
+    const makesTop = top.length < TOP_K || beats(mainKey, top[TOP_K - 1].key);
+    if(!winsFor.length && !makesTop) return;
+    plan.lines = [];
+    sorted.forEach((it,i) => { if(qty[i]) plan.lines.push({it, q:qty[i], value:valueFor(it, qty[i])}); });
+    for(const s of winsFor) best[s.key] = {key:rankKey(s, plan), plan};
+    if(!makesTop) return;
+    top.push({key:mainKey, plan});
+    top.sort((a,b) => beats(a.key, b.key) ? -1 : beats(b.key, a.key) ? 1 : 0);
     if(top.length > TOP_K) top.pop();
   }
   function dfs(i, stubs, cost, value, minUnit){
@@ -545,7 +556,33 @@ function solve(need, items, floor){
     dfs(i + 1, stubs, cost, value, minUnit);
   }
   dfs(0, 0, 0, 0, Infinity);
-  return top;
+  const picks = [main, ...STRATEGIES.filter(s => s !== main)].filter(s => best[s.key]).map(s => ({plan:best[s.key].plan, tag:s.key}));
+  return mergePlans([...picks, ...top.map(x => ({plan:x.plan, tag:null}))]);
+}
+const STRATEGIES = [
+  {key:"value", rank:p => [p.value / p.price, -p.price]},
+  {key:"cheap", rank:p => [-p.price, p.value]},
+  {key:"fewIk", rank:p => [-p.ik, p.value / p.price, -p.price]},
+  {key:"mono", rank:p => [p.mono / p.price, p.mono, -p.price]},
+];
+const rankKey = (strategy, plan) => [...strategy.rank(plan), plan.perk];
+function beats(a, b){
+  for(let i = 0; i < a.length; i++) if(a[i] !== b[i]) return a[i] > b[i];
+  return false;
+}
+function mergePlans(entries){
+  const bySignature = new Map();
+  const out = [];
+  for(const {plan, tag} of entries){
+    const signature = plan.lines.map(l => `${l.it.id}x${l.q}`).join("+");
+    const seen = bySignature.get(signature);
+    if(seen){ if(tag) seen.tags.push(tag); continue; }
+    if(out.length === TOP_K) continue;
+    const merged = {...plan, tags: tag ? [tag] : []};
+    bySignature.set(signature, merged);
+    out.push(merged);
+  }
+  return out;
 }
 
 function calculate(){
@@ -655,23 +692,28 @@ function tap(id){
   calculate();
 }
 
+const TAG_STYLE = {
+  value: {cls:"best", label:"best"},
+  cheap: {cls:"cheap", label:"cheapest"},
+  fewIk: {cls:"few-ik", label:"tagFewIk"},
+  mono: {cls:"mono", label:"tagMono"},
+};
 function renderResult(need, earned){
   const el = document.getElementById("result");
   const tier = TIERS.find(x => x.stubs === state.target);
   if(need <= 0){ el.innerHTML = `<div class="empty">${t("unlocked", {n: fmt(earned), r: tierLong(tier)})}</div>`; return; }
   if(!state.plans.length){ el.innerHTML = `<div class="empty">${t("noRoute", {t: fmt(state.target), n: fmt(earned)})}</div>`; return; }
   const p = state.plans[state.selected];
-  const cheapest = state.plans.reduce((m, x) => Math.min(m, x.price), Infinity);
-  const bestRatio = state.plans.reduce((m, x) => Math.max(m, x.value / x.price), 0);
   const total = Math.min(15000, earned + p.stubs);
   const rows = p.lines.map(l => `<tr><td>${itemName(l.it)}${l.it.cat === "mono" && state.double[l.it.id] ? ` <span style="color:var(--hot)">${t("double")}</span>` : ""}</td>
     <td class="r">${l.q}</td><td class="r">${money(l.it.price * l.q)}</td><td class="r">${fmt(l.it.stubs * l.q)}</td><td class="r">${pulls(l.value)}</td></tr>`).join("");
   const alts = state.plans.map((x,i) => {
-    const badges = [x.price === cheapest ? `<span class="badge cheap">${t("cheapest")}</span>` : "", x.value / x.price === bestRatio ? `<span class="badge best">${t("best")}</span>` : ""].join(" ");
+    const badges = `<span class="tags">${x.tags.map(tag => `<span class="badge ${TAG_STYLE[tag].cls}">${t(TAG_STYLE[tag].label)}</span>`).join("")}</span>`;
+    const mix = [pullsText(x.value), x.ik ? t("altIk", {n: x.ik}) : "", x.mono ? t("altMono", {n: fmt(x.mono)}) : ""].filter(Boolean).join(" · ");
     return `<button class="alt ${i === state.selected ? "on" : ""}" data-i="${i}">
       <span class="amt">${money(x.price)}</span>
-      <span class="items">${pullsText(x.value)}</span>
-      <span>${badges}</span></button>`;
+      <span class="items">${mix}</span>
+      ${badges}</button>`;
   }).join("");
   const rewards = TIERS.map(tier => `<div class="rw ${total >= tier.stubs ? "got" : ""}"><span class="t">${fmt(tier.stubs)}</span><span>${tierLong(tier)}</span></div>`).join("");
   el.innerHTML = `
