@@ -703,6 +703,12 @@ const TAG_STYLE = {
   ikToday: {cls:"ik-today", label:"tagIkToday"},
   std: {cls:"std", label:"tagStd"},
 };
+function splitDouble(line){
+  const doubled = line.it.cat === "mono" && state.double[line.it.id];
+  if(!doubled || line.q === 1) return [{...line, doubled}];
+  const first = valueFor(line.it, 1);
+  return [{...line, q:1, value:first, doubled:true}, {...line, q:line.q - 1, value:line.value - first, doubled:false}];
+}
 function ikMix(count){
   const wait = ikWaitDays(count);
   return wait ? `${t("altIk", {n: count})} (${t("wait", {n: wait})})` : t("altIk", {n: count});
@@ -714,7 +720,7 @@ function renderResult(need, earned){
   if(!state.plans.length){ el.innerHTML = `<div class="empty">${t("noRoute", {t: fmt(state.target), n: fmt(earned)})}</div>`; return; }
   const p = state.plans[state.selected];
   const total = Math.min(15000, earned + p.stubs);
-  const rows = p.lines.map(l => `<tr><td>${itemName(l.it)}${l.it.cat === "mono" && state.double[l.it.id] ? ` <span style="color:var(--hot)">${t("double")}</span>` : ""}</td>
+  const rows = p.lines.flatMap(splitDouble).map(l => `<tr><td>${itemName(l.it)}${l.doubled ? ` <span style="color:var(--hot)">${t("double")}</span>` : ""}</td>
     <td class="r">${l.q}</td><td class="r">${money(l.it.price * l.q)}</td><td class="r">${fmt(l.it.stubs * l.q)}</td><td class="r">${pulls(l.value)}</td><td class="r eff-cell">${rateText(l.value, l.it.price * l.q)}</td></tr>`).join("");
   const alts = state.plans.map((x,i) => {
     const badges = `<span class="tags">${x.tags.map(tag => `<span class="badge ${TAG_STYLE[tag].cls}">${t(TAG_STYLE[tag].label)}</span>`).join("")}</span>`;
