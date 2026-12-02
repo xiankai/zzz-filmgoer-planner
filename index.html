@@ -460,6 +460,7 @@ function buyable(){
 
 const STUB_STEP = 20;
 const TOP_K = 8;
+const CANDIDATE_POOL = 40;
 const isBp = id => id === "bpG" || id === "bpP" || id === "bpU";
 
 function bpChoices(items){
@@ -549,7 +550,7 @@ function solve(need, items, floor){
     });
     const winsFor = strats.filter(s => !best[s.key] || beats(rankKey(s, plan), best[s.key].key));
     const mainKey = rankKey(main, plan);
-    const makesTop = top.length < TOP_K || beats(mainKey, top[TOP_K - 1].key);
+    const makesTop = top.length < CANDIDATE_POOL || beats(mainKey, top[CANDIDATE_POOL - 1].key);
     if(!winsFor.length && !makesTop) return;
     plan.lines = [];
     sorted.forEach((it,i) => { if(qty[i]) plan.lines.push({it, q:qty[i], value:valueFor(it, qty[i])}); });
@@ -557,7 +558,7 @@ function solve(need, items, floor){
     if(!makesTop) return;
     top.push({key:mainKey, plan});
     top.sort((a,b) => beats(a.key, b.key) ? -1 : beats(b.key, a.key) ? 1 : 0);
-    if(top.length > TOP_K) top.pop();
+    if(top.length > CANDIDATE_POOL) top.pop();
   }
   function dfs(i, stubs, cost, value, minUnit){
     if(cost > limit) return;
@@ -575,10 +576,19 @@ function solve(need, items, floor){
   }
   dfs(0, 0, 0, 0, Infinity);
   const picks = strats.filter(s => best[s.key]).map(s => ({plan:best[s.key].plan, tag:s.key}));
-  return mergePlans([...picks, ...top.map(x => ({plan:x.plan, tag:null}))]);
+  return dropDominated(mergePlans([...picks, ...top.map(x => ({plan:x.plan, tag:null}))])).slice(0, TOP_K);
+}
+const worth = p => p.value + (state.countStd ? p.std : 0);
+function dominates(better, worse){
+  if(better.price > worse.price || worth(better) < worth(worse)) return false;
+  if(state.preferLimited && better.limited < worse.limited) return false;
+  return true;
+}
+function dropDominated(plans){
+  return plans.filter((plan, i) => i === 0 || !plans.some((other, j) => j !== i && dominates(other, plan) &&
+    (j < i || other.price < plan.price || worth(other) > worth(plan) || (state.preferLimited && other.limited > plan.limited))));
 }
 function strategies(){
-  const worth = p => p.value + (state.countStd ? p.std : 0);
   const lead = p => state.preferLimited ? [p.limited] : [];
   return [
     {key:"value", rank:p => [...lead(p), worth(p) / p.price, -p.price]},
@@ -598,7 +608,6 @@ function mergePlans(entries){
     const signature = plan.lines.map(l => `${l.it.id}x${l.q}`).join("+");
     const seen = bySignature.get(signature);
     if(seen){ if(tag) seen.tags.push(tag); continue; }
-    if(out.length === TOP_K) continue;
     const merged = {...plan, tags: tag ? [tag] : []};
     bySignature.set(signature, merged);
     out.push(merged);
