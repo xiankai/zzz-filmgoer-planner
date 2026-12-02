@@ -110,6 +110,8 @@ tfoot .sm{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style
 .badge.cheap{background:var(--cyan);color:#111}
 .badge.few-ik{background:var(--hot);color:#111}
 .badge.mono{background:#c9b6ff;color:#111}
+.badge.ik-today{background:#7ee0a1;color:#111}
+.badge.std{background:#e8e8ec;color:#111}
 .alt .tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
 .sec{font-size:13px;margin:16px 0 8px;color:var(--acc)}
 .rewards{display:flex;flex-direction:column;gap:5px}
@@ -158,7 +160,6 @@ tfoot .sm{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style
             <div class="stubs" id="ikStubs"></div>
             <div class="val" id="ikVal"></div>
             <label class="mini"><span data-t="daysLeft"></span> <input type="number" id="ikDays" min="0" max="400" value="0"></label>
-            <label class="mini"><span data-t="buyUpTo"></span> <select id="ikCap"></select></label>
             <div class="price" id="ikPrice"></div>
           </div>
         </div>
@@ -199,12 +200,12 @@ const T = {
     catMono: "Monochrome", noteMono: "Tap a tier whose first-purchase double you've already used.",
     catGift: "Gifts", shelfLimited: "Bundle Shop › Limited-Time Discount", shelfPermanent: "Bundle Shop › Permanent Limited", noteGift: "Tap the ones you've already bought (Grand Vista counts up to 2).",
     stubsEarned: "Stubs already earned", stubsHint: "From top-ups and memberships bought since 3.4. Owned event cards add theirs automatically.",
-    stubs: "{n} stubs", pulls: "≈{n} pulls", daysLeft: "Days left", buyUpTo: "Buy up to",
+    stubs: "{n} stubs", pulls: "≈{n} pulls", daysLeft: "Days left",
     double: "Double", wait: "wait {n}d", firstBuy: "{n} Monochrome first buy",
     notBought: "Not bought", bought: "Bought", boughtOf: "Bought {a}/{b}", limitTap: "Limit {n}, tap to count",
     bestValue: "Best value", lowestSpend: "Lowest spend",
     thBuy: "Buy", thQty: "Qty", thPrice: "Price", thStubs: "Stubs", thPulls: "Pulls", total: "Total",
-    alternatives: "Alternatives", rewardsRoute: "Rewards on this route", cheapest: "cheapest", best: "best value", tagFewIk: "fewest Inter-Knot", tagMono: "most Monochrome", altIk: "Inter-Knot ×{n}", altMono: "{n} Monochrome",
+    alternatives: "Alternatives", rewardsRoute: "Rewards on this route", cheapest: "cheapest", best: "best value", tagFewIk: "fewest Inter-Knot", tagMono: "most Monochrome", tagIkToday: "max Inter-Knot today", tagStd: "counts Master Tapes", altStd: "+{n} standard pulls", altIk: "Inter-Knot ×{n}", altMono: "{n} Monochrome",
     reached: "reached", outOfReach: "out of reach", from: "from {p}",
     unlocked: "You're at {n} stubs: {r} is already unlocked.", noRoute: "Nothing in the shop reaches {t} stubs from {n}.",
     notes: {ik: "300 now + 90/day", bpG: "680 Polychrome + track", bpP: "880 Polychrome + track", bpU: "+200 Polychrome, +10 levels", gWel: "2 Master Tapes + A-Rank W-Engine", gDaw: "240 Monochrome + 760 Polychrome over 10 logins", gSin: "5 Master Tapes", gFav: "5 Master + 5 Encrypted Master Tapes", gExc: "10 Encrypted Master Tapes", gGra: "10 Encrypted Master Tapes + 10,000 Dennies"},
@@ -220,12 +221,12 @@ const T = {
     catMono: "モノクローム", noteMono: "初回2倍ボーナスを使用済みの商品をタップ。",
     catGift: "ギフト", shelfLimited: "パックショップ › 期間限定割引", shelfPermanent: "パックショップ › 常設限定", noteGift: "購入済みのものをタップ（「絶景への招待」は最大2回）。",
     stubsEarned: "獲得済みの記念チケット", stubsHint: "3.4以降のチャージ・会員権で獲得した分。購入済みのイベント商品は自動で加算されます。",
-    stubs: "{n}枚", pulls: "約{n}回", daysLeft: "残り日数", buyUpTo: "購入上限",
+    stubs: "{n}枚", pulls: "約{n}回", daysLeft: "残り日数",
     double: "2倍", wait: "{n}日後", firstBuy: "初回購入でモノクローム{n}",
     notBought: "未購入", bought: "購入済み", boughtOf: "購入済み {a}/{b}", limitTap: "上限{n}回・タップで加算",
     bestValue: "コスパ重視", lowestSpend: "最安",
     thBuy: "購入", thQty: "数量", thPrice: "価格", thStubs: "記念チケット", thPulls: "回数", total: "合計",
-    alternatives: "他の候補", rewardsRoute: "このルートの報酬", cheapest: "最安", best: "コスパ最良", tagFewIk: "会員権最少", tagMono: "モノクローム最多", altIk: "会員権×{n}", altMono: "モノクローム{n}",
+    alternatives: "他の候補", rewardsRoute: "このルートの報酬", cheapest: "最安", best: "コスパ最良", tagFewIk: "会員権最少", tagMono: "モノクローム最多", tagIkToday: "本日分の会員権最大", tagStd: "マスターテープ込み", altStd: "＋恒常{n}回", altIk: "会員権×{n}", altMono: "モノクローム{n}",
     reached: "達成済み", outOfReach: "届きません", from: "{p}〜",
     unlocked: "記念チケット{n}枚：{r}は獲得済みです。", noRoute: "{n}枚から{t}枚に届く組み合わせがありません。",
     notes: {ik: "即時300＋毎日90", bpG: "ポリクローム680＋報酬", bpP: "ポリクローム880＋報酬", bpU: "ポリクローム+200・+10レベル", gWel: "マスターテープ×2＋A級音動機", gDaw: "10日ログインでモノクローム240＋ポリクローム760", gSin: "マスターテープ×5", gFav: "マスターテープ×5＋暗号化マスターテープ×5", gExc: "暗号化マスターテープ×10", gGra: "暗号化マスターテープ×10＋ディニー×10,000"},
@@ -241,12 +242,12 @@ const T = {
     catMono: "모노크롬", noteMono: "첫 구매 2배 보너스를 이미 사용한 상품을 탭하세요.",
     catGift: "선물", shelfLimited: "패키지 상점 › 기간 한정 할인", shelfPermanent: "패키지 상점 › 상시 한정", noteGift: "구매한 상품을 탭하세요 (「빼어난 경관의 초대」는 최대 2회).",
     stubsEarned: "획득한 기념 티켓 스텁", stubsHint: "3.4 이후 충전·회원권으로 획득한 수. 구매한 이벤트 상품은 자동으로 합산됩니다.",
-    stubs: "스텁 {n}개", pulls: "약 {n}회", daysLeft: "남은 일수", buyUpTo: "최대 구매",
+    stubs: "스텁 {n}개", pulls: "약 {n}회", daysLeft: "남은 일수",
     double: "2배", wait: "{n}일 후", firstBuy: "첫 구매 시 모노크롬 {n}",
     notBought: "미구매", bought: "구매함", boughtOf: "구매 {a}/{b}", limitTap: "최대 {n}회, 탭하여 추가",
     bestValue: "가성비 우선", lowestSpend: "최저 지출",
     thBuy: "구매", thQty: "수량", thPrice: "가격", thStubs: "스텁", thPulls: "횟수", total: "합계",
-    alternatives: "다른 후보", rewardsRoute: "이 루트의 보상", cheapest: "최저가", best: "가성비 최고", tagFewIk: "회원 최소", tagMono: "모노크롬 최다", altIk: "회원 x{n}", altMono: "모노크롬 {n}",
+    alternatives: "다른 후보", rewardsRoute: "이 루트의 보상", cheapest: "최저가", best: "가성비 최고", tagFewIk: "회원 최소", tagMono: "모노크롬 최다", tagIkToday: "오늘 회원 최대", tagStd: "마스터 테이프 포함", altStd: "+상시 {n}회", altIk: "회원 x{n}", altMono: "모노크롬 {n}",
     reached: "달성", outOfReach: "도달 불가", from: "{p}부터",
     unlocked: "스텁 {n}개: {r} 이미 달성했습니다.", noRoute: "{n}개에서 {t}개에 도달하는 조합이 없습니다.",
     notes: {ik: "즉시 300 + 매일 90", bpG: "폴리크롬 680 + 보상", bpP: "폴리크롬 880 + 보상", bpU: "폴리크롬 +200, +10레벨", gWel: "마스터 테이프 x2 + A급 W-엔진", gDaw: "10일 로그인 시 모노크롬 240 + 폴리크롬 760", gSin: "마스터 테이프 x5", gFav: "마스터 테이프 x5 + 암호화 마스터 테이프 x5", gExc: "암호화 마스터 테이프 x10", gGra: "암호화 마스터 테이프 x10 + 디니 x10,000"},
@@ -262,12 +263,12 @@ const T = {
     catMono: "菲林底片", noteMono: "點選已使用首儲雙倍的檔位。",
     catGift: "禮盒", shelfLimited: "禮包商店 › 限時優惠", shelfPermanent: "禮包商店 › 常駐限購", noteGift: "點選已購買的禮盒（「盛景邀約」最多2次）。",
     stubsEarned: "已獲得紀念票根", stubsHint: "3.4後儲值與會員獲得的數量。已購買的活動商品會自動計入。",
-    stubs: "{n}票根", pulls: "約{n}抽", daysLeft: "剩餘天數", buyUpTo: "最多購買",
+    stubs: "{n}票根", pulls: "約{n}抽", daysLeft: "剩餘天數",
     double: "雙倍", wait: "{n}天後", firstBuy: "首次購買得菲林底片{n}",
     notBought: "未購買", bought: "已購買", boughtOf: "已購買 {a}/{b}", limitTap: "上限{n}次，點選計數",
     bestValue: "最划算", lowestSpend: "最低花費",
     thBuy: "購買", thQty: "數量", thPrice: "價格", thStubs: "票根", thPulls: "抽數", total: "合計",
-    alternatives: "其他方案", rewardsRoute: "此路線的獎勵", cheapest: "最便宜", best: "最划算", tagFewIk: "會員最少", tagMono: "菲林底片最多", altIk: "會員×{n}", altMono: "菲林底片{n}",
+    alternatives: "其他方案", rewardsRoute: "此路線的獎勵", cheapest: "最便宜", best: "最划算", tagFewIk: "會員最少", tagMono: "菲林底片最多", tagIkToday: "今日會員最多", tagStd: "含原裝母帶", altStd: "＋常駐{n}抽", altIk: "會員×{n}", altMono: "菲林底片{n}",
     reached: "已達成", outOfReach: "無法達成", from: "{p}起",
     unlocked: "已有{n}紀念票根：{r}已解鎖。", noRoute: "從{n}無法湊到{t}紀念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋獎勵", bpP: "菲林880＋獎勵", bpU: "菲林+200，+10級", gWel: "原裝母帶×2＋A級音擎", gDaw: "登入10天得菲林底片240＋菲林760", gSin: "原裝母帶×5", gFav: "原裝母帶×5＋加密母帶×5", gExc: "加密母帶×10", gGra: "加密母帶×10＋丁尼×10,000"},
@@ -283,12 +284,12 @@ const T = {
     catMono: "菲林底片", noteMono: "点选已使用首充双倍的档位。",
     catGift: "礼盒", shelfLimited: "礼包商店 › 限时优惠", shelfPermanent: "礼包商店 › 常驻限购", noteGift: "点选已购买的礼盒（「盛景邀约」最多2次）。",
     stubsEarned: "已获得纪念票根", stubsHint: "3.4后充值与会员获得的数量。已购买的活动商品会自动计入。",
-    stubs: "{n}票根", pulls: "约{n}抽", daysLeft: "剩余天数", buyUpTo: "最多购买",
+    stubs: "{n}票根", pulls: "约{n}抽", daysLeft: "剩余天数",
     double: "双倍", wait: "{n}天后", firstBuy: "首次购买得菲林底片{n}",
     notBought: "未购买", bought: "已购买", boughtOf: "已购买 {a}/{b}", limitTap: "上限{n}次，点选计数",
     bestValue: "最划算", lowestSpend: "最低花费",
     thBuy: "购买", thQty: "数量", thPrice: "价格", thStubs: "票根", thPulls: "抽数", total: "合计",
-    alternatives: "其他方案", rewardsRoute: "此路线的奖励", cheapest: "最便宜", best: "最划算", tagFewIk: "会员最少", tagMono: "菲林底片最多", altIk: "会员×{n}", altMono: "菲林底片{n}",
+    alternatives: "其他方案", rewardsRoute: "此路线的奖励", cheapest: "最便宜", best: "最划算", tagFewIk: "会员最少", tagMono: "菲林底片最多", tagIkToday: "今日会员最多", tagStd: "含原装母带", altStd: "＋常驻{n}抽", altIk: "会员×{n}", altMono: "菲林底片{n}",
     reached: "已达成", outOfReach: "无法达成", from: "{p}起",
     unlocked: "已有{n}纪念票根：{r}已解锁。", noRoute: "从{n}无法凑到{t}纪念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋奖励", bpP: "菲林880＋奖励", bpU: "菲林+200，+10级", gWel: "原装母带×2＋A级音擎", gDaw: "登录10天得菲林底片240＋菲林760", gSin: "原装母带×5", gFav: "原装母带×5＋加密母带×5", gExc: "加密母带×10", gGra: "加密母带×10＋丁尼×10,000"},
@@ -310,9 +311,9 @@ const ITEMS = [
   {id:"m6480", cat:"mono", stubs:6480, value:6480, repeatBonus:1600, max:3},
   {id:"gGra", cat:"gift", shelf:"limited", stubs:980, value:1600, limit:2, eventOnly:true, perk:1},
   {id:"gDaw", cat:"gift", shelf:"limited", stubs:240, value:1000, limit:1, eventOnly:true},
-  {id:"gWel", cat:"gift", shelf:"permanent", stubs:60, value:0, limit:1},
-  {id:"gSin", cat:"gift", shelf:"permanent", stubs:300, value:0, limit:1},
-  {id:"gFav", cat:"gift", shelf:"permanent", stubs:680, value:800, limit:1},
+  {id:"gWel", cat:"gift", shelf:"permanent", stubs:60, value:0, std:320, limit:1},
+  {id:"gSin", cat:"gift", shelf:"permanent", stubs:300, value:0, std:800, limit:1},
+  {id:"gFav", cat:"gift", shelf:"permanent", stubs:680, value:800, std:800, limit:1},
   {id:"gExc", cat:"gift", shelf:"permanent", stubs:980, value:1600, limit:1},
 ];
 const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
@@ -320,7 +321,7 @@ const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
 const STORE_KEY = "zzz-spend-planner-v3";
 const OLD_KEY = "zzz-spend-planner-v2";
 const state = {
-  target:10000, rank:"value", selected:0, plans:[], ikCap:"max", currency:"USD", currencyChosen:false, lang:"en", langChosen:false,
+  target:10000, rank:"value", selected:0, plans:[], currency:"USD", currencyChosen:false, lang:"en", langChosen:false,
   double:Object.fromEntries(ITEMS.filter(i => i.cat === "mono").map(i => [i.id, true])),
   owned:{},
 };
@@ -393,21 +394,19 @@ function loadSaved(){
     const current = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     const s = current || JSON.parse(localStorage.getItem(OLD_KEY) || "null");
     if(!s) return;
-    if(!current) delete s.ikCap;
     Object.assign(state.double, s.double || {});
     state.owned = s.owned || {};
     if(s.target) state.target = s.target;
     if(s.rank) state.rank = s.rank;
     if(s.currencyChosen && CURRENCIES[s.currency]){ state.currency = s.currency; state.currencyChosen = true; }
     if(s.langChosen && T[s.lang]){ state.lang = s.lang; state.langChosen = true; }
-    if(s.ikCap != null) state.ikCap = s.ikCap;
     for(const k of ["earned","ikDays"]) if(s[k] != null) document.getElementById(k).value = s[k];
   }catch{}
 }
 function save(){
   try{
     localStorage.setItem(STORE_KEY, JSON.stringify({double:state.double, owned:state.owned, target:state.target, rank:state.rank, currency:state.currency, currencyChosen:state.currencyChosen, lang:state.lang, langChosen:state.langChosen,
-      earned:num("earned"), ikDays:num("ikDays"), ikCap:state.ikCap}));
+      earned:num("earned"), ikDays:num("ikDays")}));
   }catch{}
 }
 
@@ -434,7 +433,7 @@ function buyable(){
   const growth = ownedCount("bpG"), premium = ownedCount("bpP"), upgraded = ownedCount("bpU");
   return ITEMS.map(it => {
     let max;
-    if(it.id === "ik") max = ikLimit();
+    if(it.id === "ik") max = ikMaxBuyable();
     else if(it.cat === "mono") max = it.max;
     else max = it.limit - ownedCount(it.id);
     if((it.id === "bpG" || it.id === "bpP") && (growth || premium)) max = 0;
@@ -492,6 +491,7 @@ function solve(need, items, floor){
   if(need <= 0 || floor === Infinity) return [];
   const limit = floor * 1.2 + byId.m300.price * 2.5;
   const main = STRATEGIES.find(s => s.key === state.rank);
+  const ikToday = ikBuyableToday();
   const sorted = [...items].sort((a,b) => b.stubs - a.stubs);
   const qty = new Array(sorted.length).fill(0);
   const idx = id => sorted.findIndex(i => i.id === id);
@@ -522,13 +522,15 @@ function solve(need, items, floor){
     if(g && p) return;
     if(u && !g && !growthOwned) return;
     if(stubs - minUnit >= need) return;
-    const plan = {price:cost, stubs, value, perk:0, ik:0, mono:0};
+    const plan = {price:cost, stubs, value, perk:0, ik:0, ikLate:0, mono:0, std:0};
     sorted.forEach((it, i) => {
       if(!qty[i]) return;
       plan.perk += (it.perk || 0) * qty[i];
       if(it.id === "ik") plan.ik = qty[i];
       if(it.cat === "mono") plan.mono += valueFor(it, qty[i]);
+      plan.std += (it.std || 0) * qty[i];
     });
+    plan.ikLate = Math.max(0, plan.ik - ikToday);
     const winsFor = STRATEGIES.filter(s => !best[s.key] || beats(rankKey(s, plan), best[s.key].key));
     const mainKey = rankKey(main, plan);
     const makesTop = top.length < TOP_K || beats(mainKey, top[TOP_K - 1].key);
@@ -564,6 +566,8 @@ const STRATEGIES = [
   {key:"cheap", rank:p => [-p.price, p.value]},
   {key:"fewIk", rank:p => [-p.ik, p.value / p.price, -p.price]},
   {key:"mono", rank:p => [p.mono / p.price, p.mono, -p.price]},
+  {key:"ikToday", rank:p => [-p.ikLate, p.ik, p.value / p.price, -p.price]},
+  {key:"std", rank:p => [(p.value + p.std) / p.price, -p.price]},
 ];
 const rankKey = (strategy, plan) => [...strategy.rank(plan), plan.perk];
 function beats(a, b){
@@ -628,27 +632,14 @@ function renderShop(){
   document.querySelectorAll("[data-tap]").forEach(b => b.onclick = () => tap(b.dataset.tap));
 }
 
-function ikLimit(){
-  const max = ikMaxBuyable();
-  return state.ikCap === "max" ? max : Math.min(Number(state.ikCap), max);
+function ikBuyableToday(){
+  let n = 0;
+  while(n < ikMaxBuyable() && ikWaitDays(n + 1) === 0) n++;
+  return n;
 }
-
 function ikWaitDays(count){
   if(count <= 0) return 0;
   return Math.max(0, num("ikDays") + 30 * (count - 1) - 179);
-}
-
-function renderIkCap(){
-  const max = ikMaxBuyable();
-  const sel = document.getElementById("ikCap");
-  const label = n => {
-    const wait = ikWaitDays(n);
-    return wait > 0 ? `${n} (${t("wait", {n: wait})})` : String(n);
-  };
-  const opts = [`<option value="max">${label(max)}</option>`];
-  for(let n = max - 1; n >= 0; n--) opts.push(`<option value="${n}">${label(n)}</option>`);
-  sel.innerHTML = opts.join("");
-  sel.value = state.ikCap === "max" || Number(state.ikCap) >= max ? "max" : String(state.ikCap);
 }
 
 function card(it){
@@ -697,7 +688,13 @@ const TAG_STYLE = {
   cheap: {cls:"cheap", label:"cheapest"},
   fewIk: {cls:"few-ik", label:"tagFewIk"},
   mono: {cls:"mono", label:"tagMono"},
+  ikToday: {cls:"ik-today", label:"tagIkToday"},
+  std: {cls:"std", label:"tagStd"},
 };
+function ikMix(count){
+  const wait = ikWaitDays(count);
+  return wait ? `${t("altIk", {n: count})} (${t("wait", {n: wait})})` : t("altIk", {n: count});
+}
 function renderResult(need, earned){
   const el = document.getElementById("result");
   const tier = TIERS.find(x => x.stubs === state.target);
@@ -709,7 +706,7 @@ function renderResult(need, earned){
     <td class="r">${l.q}</td><td class="r">${money(l.it.price * l.q)}</td><td class="r">${fmt(l.it.stubs * l.q)}</td><td class="r">${pulls(l.value)}</td></tr>`).join("");
   const alts = state.plans.map((x,i) => {
     const badges = `<span class="tags">${x.tags.map(tag => `<span class="badge ${TAG_STYLE[tag].cls}">${t(TAG_STYLE[tag].label)}</span>`).join("")}</span>`;
-    const mix = [pullsText(x.value), x.ik ? t("altIk", {n: x.ik}) : "", x.mono ? t("altMono", {n: fmt(x.mono)}) : ""].filter(Boolean).join(" · ");
+    const mix = [pullsText(x.value), x.ik ? ikMix(x.ik) : "", x.mono ? t("altMono", {n: fmt(x.mono)}) : "", x.std ? t("altStd", {n: pulls(x.std)}) : ""].filter(Boolean).join(" · ");
     return `<button class="alt ${i === state.selected ? "on" : ""}" data-i="${i}">
       <span class="amt">${money(x.price)}</span>
       <span class="items">${mix}</span>
@@ -750,17 +747,15 @@ document.getElementById("ikArt").src = ICONS.ik;
 const langSel = document.getElementById("langSel");
 langSel.innerHTML = Object.keys(T).map(l => `<option value="${l}">${T[l].langName}</option>`).join("");
 langSel.value = state.lang;
-langSel.onchange = () => { state.lang = langSel.value; state.langChosen = true; applyLang(); renderIkCap(); calculate(); };
+langSel.onchange = () => { state.lang = langSel.value; state.langChosen = true; applyLang(); calculate(); };
 applyLang();
 bindSeg("rankSeg", "rank");
 const curSel = document.getElementById("curSel");
 curSel.innerHTML = Object.keys(CURRENCIES).map(c => `<option value="${c}">${c} · ${CURRENCIES[c].symbol}</option>`).join("");
 curSel.value = state.currency;
 curSel.onchange = () => { state.currency = curSel.value; state.currencyChosen = true; state.selected = 0; calculate(); };
-renderIkCap();
 document.getElementById("earned").addEventListener("input", recalc);
-document.getElementById("ikDays").addEventListener("input", () => { renderIkCap(); recalc(); });
-document.getElementById("ikCap").addEventListener("change", e => { state.ikCap = e.target.value; recalc(); });
+document.getElementById("ikDays").addEventListener("input", recalc);
 calculate();
 </script>
 </body>
