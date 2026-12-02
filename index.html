@@ -101,6 +101,7 @@ th{color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase}
 td.r,th.r{text-align:right}
 tfoot td{border-bottom:none;border-top:2px solid var(--acc);font-family:"Arial Black",Impact,sans-serif;font-style:italic;font-size:16px;color:var(--acc);padding-top:10px}
 tr.earned td{color:var(--dim)}
+td.eff-cell{color:#ff4a1c;font-weight:800}
 tfoot .sm{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style:normal;font-size:11px;color:var(--dim)}
 .alts{display:flex;flex-direction:column;gap:6px}
 .alt{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:7px 10px;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;color:inherit;font:inherit;text-align:left}
@@ -647,16 +648,12 @@ function ikWaitDays(count){
   return Math.max(0, num("ikDays") + 30 * (count - 1) - 179);
 }
 
-function efficiency(it){
-  const pullsGot = it.cat === "mono" ? valueFor(it, 1) : it.value;
-  if(!pullsGot) return null;
+function rateText(pullsGot, spent){
+  if(!pullsGot) return "";
   const baseRate = byId.m60.value / byId.m60.price;
-  return Math.round(pullsGot / it.price / baseRate * 100);
+  return `${fmt(Math.round(pullsGot / spent / baseRate * 100))}%`;
 }
-function effText(it){
-  const e = efficiency(it);
-  return e == null ? "" : `${fmt(e)}%`;
-}
+const effText = it => rateText(it.cat === "mono" ? valueFor(it, 1) : it.value, it.price);
 function card(it){
   const owned = ownedCount(it.id);
   const tappable = it.id !== "ik";
@@ -718,7 +715,7 @@ function renderResult(need, earned){
   const p = state.plans[state.selected];
   const total = Math.min(15000, earned + p.stubs);
   const rows = p.lines.map(l => `<tr><td>${itemName(l.it)}${l.it.cat === "mono" && state.double[l.it.id] ? ` <span style="color:var(--hot)">${t("double")}</span>` : ""}</td>
-    <td class="r">${l.q}</td><td class="r">${money(l.it.price * l.q)}</td><td class="r">${fmt(l.it.stubs * l.q)}</td><td class="r">${pulls(l.value)}</td></tr>`).join("");
+    <td class="r">${l.q}</td><td class="r">${money(l.it.price * l.q)}</td><td class="r">${fmt(l.it.stubs * l.q)}</td><td class="r">${pulls(l.value)}</td><td class="r eff-cell">${rateText(l.value, l.it.price * l.q)}</td></tr>`).join("");
   const alts = state.plans.map((x,i) => {
     const badges = `<span class="tags">${x.tags.map(tag => `<span class="badge ${TAG_STYLE[tag].cls}">${t(TAG_STYLE[tag].label)}</span>`).join("")}</span>`;
     const mix = [pullsText(x.value), x.ik ? ikMix(x.ik) : "", x.mono ? t("altMono", {n: fmt(x.mono)}) : "", x.std ? t("altStd", {n: pulls(x.std)}) : ""].filter(Boolean).join(" · ");
@@ -731,10 +728,10 @@ function renderResult(need, earned){
   el.innerHTML = `
     <div class="cols">
       <div>
-        <table><thead><tr><th>${t("thBuy")}</th><th class="r">${t("thQty")}</th><th class="r">${t("thPrice")}</th><th class="r">${t("thStubs")}</th><th class="r">${t("thPulls")}</th></tr></thead><tbody>${earned ? `<tr class="earned"><td>${t("stubsEarned")}</td><td></td><td></td><td class="r">${fmt(earned)}</td><td></td></tr>` : ""}${rows}</tbody>
+        <table><thead><tr><th>${t("thBuy")}</th><th class="r">${t("thQty")}</th><th class="r">${t("thPrice")}</th><th class="r">${t("thStubs")}</th><th class="r">${t("thPulls")}</th><th class="r">%</th></tr></thead><tbody>${earned ? `<tr class="earned"><td>${t("stubsEarned")}</td><td></td><td></td><td class="r">${fmt(earned)}</td><td></td><td></td></tr>` : ""}${rows}</tbody>
           <tfoot><tr><td>${t("total")}</td><td></td><td class="r">${money(p.price)}</td>
           <td class="r">${fmt(total)}</td>
-          <td class="r">${pullsText(p.value)}</td></tr></tfoot></table>
+          <td class="r">${pullsText(p.value)}</td><td class="r eff-cell">${rateText(p.value, p.price)}</td></tr></tfoot></table>
         <h3 class="sec">${t("rewardsRoute")}</h3>
         <div class="rewards">${rewards}</div>
       </div>
