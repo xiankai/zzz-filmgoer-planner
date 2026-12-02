@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filmgoer Planner</title>
+<title>ZZZ 3.4 Filmgoer Thank-You Gift Calculator</title>
+<meta name="description" content="Plan the cheapest top-ups for the Zenless Zone Zero 3.4 Filmgoer Thank-You Gift (screening reward) event: ticket stub milestones up to the free S-Rank Agent and W-Engine, with official prices in 20 currencies.">
 <style>
 :root{
   --bg:#0b0b0c;--panel:#161618;--panel2:#1f1f22;--line:#2d2d31;--text:#f2f2f2;--dim:#9a9aa2;
@@ -185,7 +186,7 @@ const ICONS = {"bpG": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
 const NAMES = {"en": {"ik": "Inter-Knot Membership", "bpG": "Growth Plan", "bpP": "Premium Plan", "bpU": "Plan Upgrade", "gDaw": "Dawn Seeker's Ticket", "gGra": "Grand Vista Invitation Limited Gift", "gWel": "Eridu Welcome Gift", "gSin": "Sincere Invitation Gift", "gFav": "Favored Invitation Gift", "gExc": "Exclusive Invitation Gift", "mono": "Monochrome"}, "ja": {"ik": "インターノット会員権", "bpG": "成長プラン", "bpP": "プレミアムプラン", "bpU": "プランアップグレード", "gDaw": "明けの探光チケット", "gGra": "「絶景への招待」限定ギフトボックス", "gWel": "「ウェルカム・エリー」ギフトボックス", "gSin": "「真摯なる招待」ギフトボックス", "gFav": "「熱望の招待」ギフトボックス", "gExc": "「独占招待」ギフトボックス", "mono": "モノクローム"}, "ko": {"ik": "로프넷 회원", "bpG": "성장 플랜", "bpP": "프리미엄 플랜", "bpU": "플랜 업그레이드", "gDaw": "새벽빛 추적 쿠폰", "gGra": "「빼어난 경관의 초대」 한정 선물", "gWel": "「웰컴 투 리두」 선물", "gSin": "「진심 어린 초대」 선물", "gFav": "「호감 어린 초대」 선물", "gExc": "「단독 초대」 선물", "mono": "모노크롬"}, "zh-TW": {"ik": "繩網會員", "bpG": "成長計劃", "bpP": "典藏計劃", "bpU": "計劃升級", "gDaw": "啟明尋光獎券", "gGra": "「盛景邀約」限定禮盒", "gWel": "「麗都迎新」禮盒", "gSin": "「誠摯邀約」禮盒", "gFav": "「青睞邀約」禮盒", "gExc": "「獨家邀約」禮盒", "mono": "菲林底片"}, "zh-CN": {"ik": "绳网会员", "bpG": "成长计划", "bpP": "典藏计划", "bpU": "计划升级", "gDaw": "启明寻光奖券", "gGra": "「盛景邀约」限定礼盒", "gWel": "「丽都迎新」礼盒", "gSin": "「诚挚邀约」礼盒", "gFav": "「青睐邀约」礼盒", "gExc": "「独家邀约」礼盒", "mono": "菲林底片"}};
 const T = {
   en: {
-    langName: "English", title: "Filmgoer Planner", tag: "ZZZ 3.4",
+    langName: "English", title: "Filmgoer Planner", tag: "ZZZ 3.4", docTitle: "ZZZ 3.4 Filmgoer Thank-You Gift Calculator",
     sub: "Ticket stubs from purchases after the 3.4 update until {end}, capped at 15,000. Bonus Monochrome never counts toward stubs. Value is in pulls (160 Monochrome, Polychrome or one tape each).",
     language: "Language", currency: "Currency",
     step1: "Choose the milestone you want to achieve", step2: "Set your status and what you've already bought", step3: "Your optimal purchase route",
@@ -206,7 +207,7 @@ const T = {
     foot: "Prices, Monochrome bonuses and the Premium Plan discount come from the official HoYoverse Top-Up Center (fetched 2026-12-02), which supports these 20 currencies.\nApp-store prices on iOS and Android can differ, and web purchases count toward the event once you log in to receive them.\nCurrency follows your timezone and language follows your browser until you choose.\nGift contents and limits come from the official 3.4 store notice.\nEncrypted Master Tapes in the City Fund track aren't counted in its value.\nEncore Invitation (returning players) and Hollow Foray Supply (new accounts) are left out.\nPack icons come from the Top-Up Center and the event art from the official 3.4 notice on zenless.hoyoverse.com; all game assets belong to HoYoverse.\nUnofficial fan tool, built with Claude Code.",
   },
   ja: {
-    langName: "日本語", title: "上映御礼プランナー", tag: "ゼンゼロ 3.4",
+    langName: "日本語", title: "上映御礼プランナー", tag: "ゼンゼロ 3.4", docTitle: "ゼンゼロ 3.4 上映御礼 計算ツール",
     sub: "Ver.3.4アップデート後から{end}までの購入で記念チケットを獲得（上限15,000枚）。ボーナスのモノクロームはカウントされません。価値は回数で換算（モノクローム・ポリクローム160、またはテープ1本＝1回）。",
     language: "言語", currency: "通貨",
     step1: "目標の報酬を選ぶ", step2: "現在の状況と購入済みの商品を設定", step3: "最適な購入ルート",
@@ -227,7 +228,7 @@ const T = {
     foot: "価格・モノクロームのボーナス・プレミアムプランの割引は、HoYoverse公式チャージセンター（2026-12-02取得、20通貨対応）によるものです。\niOS・Androidのストア価格は異なる場合があります。\nゲーム外チャージは、ゲームにログインして反映された時点でカウントされます。\n通貨はタイムゾーン、言語はブラウザ設定から自動選択されます（選択すると固定）。\nギフトの内容と購入上限は3.4公式ストアのお知らせによります。\nエリーファンド報酬の暗号化マスターテープは価値に含めていません。\n復帰者限定・新規限定の商品は除外しています。\nパックのアイコンはチャージセンター、イベント画像はzenless.hoyoverse.comの3.4公式お知らせから取得しています。\nゲーム素材の権利はHoYoverseに帰属します。\n非公式のファンツールで、Claude Codeで作成しました。",
   },
   ko: {
-    langName: "한국어", title: "시사회 답례 플래너", tag: "젠레스 3.4",
+    langName: "한국어", title: "시사회 답례 플래너", tag: "젠레스 3.4", docTitle: "젠레스 3.4 시사회 답례 계산기",
     sub: "3.4 업데이트 이후부터 {end}까지 구매 시 기념 티켓 스텁 획득 (최대 15,000개). 보너스 모노크롬은 집계되지 않습니다. 가치는 뽑기 횟수로 환산 (모노크롬·폴리크롬 160 또는 테이프 1개 = 1회).",
     language: "언어", currency: "통화",
     step1: "목표 보상 선택", step2: "현재 상태와 구매한 상품 설정", step3: "최적 구매 루트",
@@ -248,7 +249,7 @@ const T = {
     foot: "가격, 모노크롬 보너스, 프리미엄 플랜 할인은 HoYoverse 공식 충전 센터 기준입니다 (2026-12-02 조회, 20개 통화 지원).iOS·Android 스토어 가격은 다를 수 있으며, 게임 외 충전은 게임에 로그인해 지급된 후 집계됩니다.\n통화는 시간대, 언어는 브라우저 설정으로 자동 선택됩니다 (직접 선택하면 고정).\n선물 구성과 구매 제한은 3.4 공식 상점 공지 기준입니다.\n리두 펀드 보상의 암호화 마스터 테이프는 가치에 포함하지 않았습니다.\n복귀자·신규 전용 상품은 제외했습니다.\n패키지 아이콘은 충전 센터, 이벤트 이미지는 zenless.hoyoverse.com의 3.4 공식 공지에서 가져왔으며 게임 에셋의 권리는 HoYoverse에 있습니다.\n비공식 팬 도구이며 Claude Code로 제작했습니다.",
   },
   "zh-TW": {
-    langName: "繁體中文", title: "點映返禮規劃", tag: "絕區零 3.4",
+    langName: "繁體中文", title: "點映返禮規劃", tag: "絕區零 3.4", docTitle: "絕區零 3.4 點映返禮 計算器",
     sub: "3.4版本更新後至{end}期間儲值可獲得紀念票根（上限15,000）。額外贈送的菲林底片不計入。價值以抽數換算（菲林底片／菲林160或母帶1張＝1抽）。",
     language: "語言", currency: "幣別",
     step1: "選擇目標獎勵", step2: "設定目前狀態與已購買商品", step3: "最佳購買路線",
@@ -269,7 +270,7 @@ const T = {
     foot: "價格、菲林底片加贈與典藏計劃折扣取自HoYoverse官方儲值中心（2026-12-02取得，支援20種幣別）。\niOS與Android商店價格可能不同；遊戲外儲值需登入遊戲到帳後才會計入。\n幣別依時區、語言依瀏覽器自動選擇（手動選擇後固定）。\n禮盒內容與限購依3.4官方商店公告。\n麗都城募獎勵中的加密母帶未計入價值。\n回歸與新玩家限定商品不列入。\n禮包圖示取自儲值中心，活動圖片取自zenless.hoyoverse.com的3.4官方公告；遊戲素材版權歸HoYoverse所有。\n非官方粉絲工具，使用Claude Code製作。",
   },
   "zh-CN": {
-    langName: "简体中文", title: "点映返礼规划", tag: "绝区零 3.4",
+    langName: "简体中文", title: "点映返礼规划", tag: "绝区零 3.4", docTitle: "绝区零 3.4 点映返礼 计算器",
     sub: "3.4版本更新后至{end}期间充值可获得纪念票根（上限15,000）。额外赠送的菲林底片不计入。价值以抽数换算（菲林底片／菲林160或母带1张＝1抽）。",
     language: "语言", currency: "币种",
     step1: "选择目标奖励", step2: "设置当前状态与已购商品", step3: "最佳购买路线",
@@ -377,7 +378,7 @@ function applyLang(){
   document.getElementById("ikName").textContent = NAMES[state.lang].ik;
   document.getElementById("ikStubs").textContent = t("stubs", {n: fmt(byId.ik.stubs)});
   document.getElementById("ikVal").textContent = `${pullsText(byId.ik.value)} · ${T[state.lang].notes.ik}`;
-  document.title = `${t("title")} · ${t("tag")}`;
+  document.title = t("docTitle");
 }
 const eventDaysLeft = () => Math.max(0, Math.floor((EVENT_END - new Date()) / 86400000));
 const ownedCount = id => state.owned[id] || 0;
