@@ -539,7 +539,7 @@ function solve(need, items, floor){
     if(g && p) return;
     if(u && !g && !growthOwned) return;
     if(stubs - minUnit >= need) return;
-    const plan = {price:cost, stubs, value, perk:0, ik:0, mono:0, std:0, limited:0};
+    const plan = {price:cost, stubs, value, perk:0, ik:0, mono:0, std:0, limited:0, passes:0};
     sorted.forEach((it, i) => {
       if(!qty[i]) return;
       plan.perk += (it.perk || 0) * qty[i];
@@ -547,6 +547,7 @@ function solve(need, items, floor){
       if(it.cat === "mono") plan.mono += valueFor(it, qty[i]);
       plan.std += (it.std || 0) * qty[i];
       if(it.shelf === "limited") plan.limited += qty[i];
+      if(it.cat === "pass" && it.id !== "bpU") plan.passes += qty[i];
     });
     const winsFor = strats.filter(s => !best[s.key] || beats(rankKey(s, plan), best[s.key].key));
     const mainKey = rankKey(main, plan);
@@ -589,7 +590,7 @@ function dropDominated(plans){
     (j < i || other.price < plan.price || worth(other) > worth(plan) || (state.preferLimited && other.limited > plan.limited))));
 }
 function strategies(){
-  const lead = p => state.preferLimited ? [p.limited] : [];
+  const lead = p => state.preferLimited ? [p.passes, p.limited] : [];
   return [
     {key:"value", rank:p => [...lead(p), worth(p) / p.price, -p.price]},
     {key:"cheap", rank:p => [-p.price, worth(p)]},
