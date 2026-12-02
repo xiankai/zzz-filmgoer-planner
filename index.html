@@ -17,8 +17,6 @@ body{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 
 h1,h2,h3,.disp{font-family:"Arial Black","Helvetica Neue",Impact,"Hiragino Sans","PingFang TC","Apple SD Gothic Neo","Noto Sans CJK JP",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.02em;margin:0}
 h1{font-size:30px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 h1 .tag{background:var(--acc);color:var(--acc-ink);padding:2px 12px;border-radius:999px;transform:skewX(-12deg);font-size:16px}
-.sub{color:var(--dim);margin:6px 0 16px}
-.sub b{color:var(--text)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .tab{background:var(--panel2);border:2px solid var(--line);color:var(--text);padding:8px 16px;border-radius:999px;cursor:pointer;transform:skewX(-12deg);font:inherit}
 .tab>span{display:inline-block;transform:skewX(12deg)}
@@ -144,7 +142,6 @@ tfoot .sm{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style
       <label class="cur" data-t-title="currency"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5h-5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-5M12 6.5v11"/></svg><span class="vh" data-t="currency"></span><select id="curSel"></select></label>
     </div>
   </header>
-  <p class="sub" id="sub"></p>
 
   <section class="panel step">
     <h2><span class="num">1</span><span data-t="step1"></span></h2>
@@ -207,7 +204,7 @@ const NAMES = {"en": {"ik": "Inter-Knot Membership", "bpG": "Growth Plan", "bpP"
 const T = {
   en: {
     langName: "English", title: "Filmgoer Planner", tag: "ZZZ 3.4", docTitle: "ZZZ 3.4 Filmgoer Thank-You Gift Calculator",
-    sub: "Ticket stubs from purchases after the 3.4 update until {end}, capped at 15,000. Bonus Monochrome never counts toward stubs. Value is in pulls (160 Monochrome, Polychrome or one Encrypted Master Tape each; standard Master Tapes don't count).",
+   
     language: "Language", currency: "Currency",
     step1: "Choose the milestone you want to achieve", step2: "Set your status and what you've already bought", step3: "Your optimal purchase route",
     catPass: "Status & passes", notePass: "Tap a City Fund card if you already bought it this version so it isn't suggested again.",
@@ -228,7 +225,7 @@ const T = {
   },
   ja: {
     langName: "日本語", title: "上映御礼プランナー", tag: "ゼンゼロ 3.4", docTitle: "ゼンゼロ 3.4 上映御礼 計算ツール",
-    sub: "Ver.3.4アップデート後から{end}までの購入で記念チケットを獲得（上限15,000枚）。ボーナスのモノクロームはカウントされません。価値は回数で換算（モノクローム・ポリクローム160、または暗号化マスターテープ1本＝1回。恒常用のマスターテープは含みません）。",
+   
     language: "言語", currency: "通貨",
     step1: "目標の報酬を選ぶ", step2: "現在の状況と購入済みの商品を設定", step3: "最適な購入ルート",
     catPass: "状況・パス", notePass: "今バージョンで購入済みのエリーファンドはタップすると、候補から外れます。",
@@ -249,7 +246,7 @@ const T = {
   },
   ko: {
     langName: "한국어", title: "시사회 답례 플래너", tag: "젠레스 3.4", docTitle: "젠레스 3.4 시사회 답례 계산기",
-    sub: "3.4 업데이트 이후부터 {end}까지 구매 시 기념 티켓 스텁 획득 (최대 15,000개). 보너스 모노크롬은 집계되지 않습니다. 가치는 뽑기 횟수로 환산 (모노크롬·폴리크롬 160 또는 암호화 마스터 테이프 1개 = 1회, 상시용 마스터 테이프는 제외).",
+   
     language: "언어", currency: "통화",
     step1: "목표 보상 선택", step2: "현재 상태와 구매한 상품 설정", step3: "최적 구매 루트",
     catPass: "상태 & 패스", notePass: "이번 버전에 이미 구매한 리두 펀드는 탭하면 추천에서 제외됩니다.",
@@ -270,7 +267,7 @@ const T = {
   },
   "zh-TW": {
     langName: "繁體中文", title: "點映返禮規劃", tag: "絕區零 3.4", docTitle: "絕區零 3.4 點映返禮 計算器",
-    sub: "3.4版本更新後至{end}期間儲值可獲得紀念票根（上限15,000）。額外贈送的菲林底片不計入。價值以抽數換算（菲林底片／菲林160或加密母帶1張＝1抽；常駐用原裝母帶不計入）。",
+   
     language: "語言", currency: "幣別",
     step1: "選擇目標獎勵", step2: "設定目前狀態與已購買商品", step3: "最佳購買路線",
     catPass: "狀態與通行證", notePass: "本版本已購買的麗都城募請點選，便不會再推薦。",
@@ -291,7 +288,7 @@ const T = {
   },
   "zh-CN": {
     langName: "简体中文", title: "点映返礼规划", tag: "绝区零 3.4", docTitle: "绝区零 3.4 点映返礼 计算器",
-    sub: "3.4版本更新后至{end}期间充值可获得纪念票根（上限15,000）。额外赠送的菲林底片不计入。价值以抽数换算（菲林底片／菲林160或加密母带1张＝1抽；常驻用原装母带不计入）。",
+   
     language: "语言", currency: "币种",
     step1: "选择目标奖励", step2: "设置当前状态与已购商品", step3: "最佳购买路线",
     catPass: "状态与通行证", notePass: "本版本已购买的丽都城募请点选，便不会再推荐。",
@@ -393,7 +390,6 @@ function applyLang(){
   document.getElementById("root").lang = state.lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-t-title]").forEach(el => el.title = t(el.dataset.tTitle));
-  document.getElementById("sub").textContent = t("sub", {end: "2027-01-13 06:59 JST"});
   document.getElementById("foot").textContent = `${t("foot")}\n${t("effNote")}\n${t("tapeCredit")}`;
   document.getElementById("ikName").textContent = NAMES[state.lang].ik;
   document.getElementById("ikStubs").textContent = t("stubs", {n: fmt(byId.ik.stubs)});
