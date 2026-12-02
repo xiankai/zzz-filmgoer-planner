@@ -2,7 +2,7 @@
 
 A single-page planner for the Zenless Zone Zero 3.4 Filmgoer top-up event: pick the packs you plan to buy, see the spend in your local currency and which screening rewards it unlocks.
 
-**Live:** https://xiankai.github.io/zzz-filmgoer-planner-3.4/
+**Live:** https://xiankai.github.io/zzz-filmgoer-planner/
 
 ## Data sources
 
