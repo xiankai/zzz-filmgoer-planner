@@ -164,6 +164,7 @@ th{color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase}
 td.r,th.r{text-align:right}
 tfoot td{border-bottom:none;border-top:2px solid var(--acc);font-family:"Arial Black",Impact,sans-serif;font-style:italic;font-size:16px;color:var(--acc);padding-top:10px}
 tr.earned td{color:var(--dim)}
+.earned-cell{display:flex;align-items:center;justify-content:space-between;gap:8px}
 td.eff-cell{color:#ff4a1c;font-weight:800}
 tfoot .sm{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style:normal;font-size:11px;color:var(--dim)}
 td.tapes{white-space:nowrap}
@@ -930,7 +931,7 @@ function renderCustom(){
   });
   renderTally(items);
 }
-const earnedRow = () => `<tr class="earned"><td>${t("stubsEarned")}</td><td colspan="6"><input type="number" class="qty earned-qty" id="customEarned" min="0" step="10" value="${earnedStubs()}" aria-label="${t("stubsEarned")}"></td></tr>`;
+const earnedRow = () => `<tr class="earned"><td colspan="2"><label class="earned-cell"><span>${t("stubsEarned")}</span><input type="number" class="qty earned-qty" id="customEarned" min="0" step="10" value="${earnedStubs()}" ></label></td><td colspan="5"></td></tr>`;
 function renderTally(items){
   const earned = earnedStubs();
   const plan = planFromLines(items.map(it => ({it, q:state.customQty[it.id]})));
