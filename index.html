@@ -637,7 +637,7 @@ function calculate(){
   state.plans = need > 0 && !state.custom ? solve(need, items, costTo(need)) : [];
   if(state.selected >= state.plans.length) state.selected = 0;
   renderTabs(cheapest);
-  if(state.custom) renderCustom(earned, cheapest[state.target]);
+  if(state.custom) renderCustom(earned, costTable(buyable(ikMaxBuyable()), 15000 - earned)(need));
   else renderResult(need, earned);
   renderShop();
   save();
@@ -828,15 +828,15 @@ function renderCustom(earned, cheapestCost){
     }
   };
   for(const input of inputs){
-    input.addEventListener("input", () => {
-      if(input.value === "") return;
+    const apply = () => {
       state.customQty[input.dataset.id] = Number(input.value);
       normalizeCustom(items, input.dataset.id);
       sync();
       renderTally(items, earned, cheapestCost);
       save();
-    });
-    input.addEventListener("change", sync);
+    };
+    input.addEventListener("input", () => { if(input.value !== "") apply(); });
+    input.addEventListener("change", apply);
   }
   renderTally(items, earned, cheapestCost);
 }
@@ -847,7 +847,7 @@ function renderTally(items, earned, cheapestCost){
   const std = bonusStd(plan);
   const status = reached ? t("goalSpare", {n: fmt(total - state.target)}) : t("goalShort", {n: fmt(state.target - total)});
   const split = std ? `<span class="sm">${stdSplit(plan.value, std)}</span>` : "";
-  const cheapest = cheapestCost ? `<p class="note">${t("cheapestTo", {p: money(cheapestCost)})}</p>` : "";
+  const cheapest = cheapestCost > 0 && cheapestCost < Infinity ? `<p class="note">${t("cheapestTo", {p: money(cheapestCost)})}</p>` : "";
   const el = document.getElementById("tally");
   el.innerHTML = `
     <div class="tally-head"><h3 class="sec">${t("yourPlan")}</h3><button class="clear" id="customClear">${t("clear")}</button></div>
