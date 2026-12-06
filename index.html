@@ -45,7 +45,7 @@ h1 .tag{background:var(--acc);color:var(--acc-ink);padding:2px 12px;border-radiu
 .cur select{width:auto;min-width:150px}
 .cur .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.price s{opacity:.6;font-size:11px;margin-right:6px}
+.price s{opacity:.6;font-size:11px}
 .step .tabs{margin:0}
 .status{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media (max-width:760px){.status{grid-template-columns:1fr}}
@@ -89,7 +89,7 @@ button.card:hover{border-color:#55555c}
 .card .val{font-size:12px;color:var(--dim)}
 .card .state{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--dim);margin-top:2px}
 .card .state.yes{color:var(--hot)}
-.price{margin-top:auto;background:var(--acc);color:var(--acc-ink);border-radius:999px;text-align:center;font-family:"Arial Black",Impact,sans-serif;font-style:italic;padding:4px 8px;font-size:14px}
+.price{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:6px;background:var(--acc);color:var(--acc-ink);border-radius:999px;text-align:center;font-family:"Arial Black",Impact,sans-serif;font-style:italic;padding:4px 8px;font-size:14px}
 .card.used .price{background:#3a3a3f;color:var(--dim)}
 .ribbon.open{background:var(--cyan)}
 .ribbon.done{background:#55555c;color:var(--text)}
@@ -104,8 +104,9 @@ button.card:hover{border-color:#55555c}
 .controls>[hidden]{visibility:hidden}
 .qty{width:56px;min-width:52px;padding:5px 6px;text-align:right}
 .qty.earned-qty{width:84px}
-@media (max-width:560px){.cols table{font-size:12px}.cols th,.cols td{padding:6px 3px}.cols .col-stubs{display:none}.cols .sub-stubs{display:block}.cols.custom .unit-eff{display:none}.cols.custom .qty{width:44px;min-width:44px}.cols.custom .qty.earned-qty{width:76px}.cols .tape{margin-left:4px}.cols .tape img{width:14px;height:14px}tfoot td{font-size:13px}}
-.sub-stubs{display:none;font-size:11px;color:var(--dim)}
+@media (max-width:560px){.cols table{font-size:12px}.cols th,.cols td{padding:6px 3px}.cols .col-stubs,.cols .col-tapes,.cols .unit-eff{display:none}.cols .sub-stubs,.cols .sub-tapes{display:block}.cols.custom .qty{width:44px;min-width:44px}.cols.custom .qty.earned-qty{width:76px}.cols .tape{margin-left:4px}.cols .tape img{width:14px;height:14px}tfoot td{font-size:13px}}
+.sub-stubs,.sub-tapes{display:none;font-size:11px;color:var(--dim)}
+.sub-tapes{margin-top:2px}
 tr.picked td:first-child{color:var(--acc);font-weight:700}
 .tally-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tally-head .sec{margin-top:0}
@@ -805,12 +806,13 @@ function tapesText(enc, std){
   if(std) parts.push(tape(STAT_ICONS.std, t("legStd"), std / PULL));
   return parts.length ? parts.join("") : "—";
 }
-const lineHead = () => `<tr><th>${t("thBuy")}</th><th class="r">${t("thQty")}</th><th class="r">${t("thPrice")}</th><th class="r col-stubs">${t("thStubs")}</th><th class="r">${t("thPulls")}</th><th class="r">${t("thTapes")}</th><th class="r unit-eff">%</th></tr>`;
+const subTapes = (enc, std) => enc || std ? `<span class="sub-tapes">${tapesText(enc, std)}</span>` : "";
+const lineHead = () => `<tr><th>${t("thBuy")}</th><th class="r">${t("thQty")}</th><th class="r">${t("thPrice")}</th><th class="r col-stubs">${t("thStubs")}</th><th class="r">${t("thPulls")}</th><th class="r col-tapes">${t("thTapes")}</th><th class="r unit-eff">%</th></tr>`;
 function lineRow(l, qtyCell, rowAttrs = ""){
   const enc = (l.it.enc || 0) * l.q, std = (l.it.std || 0) * l.q;
   const spend = l.it.price * l.q;
   return `<tr ${rowAttrs}><td>${itemName(l.it)}${l.doubled ? ` <span style="color:var(--hot)">${t("double")}</span>` : ""}</td>${qtyCell}
-    <td class="r">${money(spend)}<span class="sub-stubs">${t("stubs", {n: fmt(l.it.stubs * l.q)})}</span></td><td class="r col-stubs">${fmt(l.it.stubs * l.q)}</td><td class="r">${convText(l.value - enc * PULL)}</td><td class="r tapes">${tapesText(enc, std)}</td><td class="r eff-cell unit-eff">${rateText(l.value, spend)}</td></tr>`;
+    <td class="r">${money(spend)}<span class="sub-stubs">${t("stubs", {n: fmt(l.it.stubs * l.q)})}</span></td><td class="r col-stubs">${fmt(l.it.stubs * l.q)}</td><td class="r">${convText(l.value - enc * PULL)}${subTapes(enc, std)}</td><td class="r tapes col-tapes">${tapesText(enc, std)}</td><td class="r eff-cell unit-eff">${rateText(l.value, spend)}</td></tr>`;
 }
 function altCard(x, cls, attrs){
   const badges = `<span class="tags">${x.tags.map(tag => `<span class="badge ${TAG_STYLE[tag].cls}">${t(TAG_STYLE[tag].label)}</span>`).join("")}</span>`;
@@ -921,10 +923,10 @@ function renderResult(need, earned){
   el.innerHTML = `
     <div class="cols">
       <div>
-        <table><thead>${lineHead()}</thead><tbody>${earned ? `<tr class="earned"><td>${t("stubsEarned")}</td><td></td><td class="r"><span class="sub-stubs">${t("stubs", {n: fmt(earned)})}</span></td><td class="r col-stubs">${fmt(earned)}</td><td></td><td></td><td></td></tr>` : ""}${rows}</tbody>
+        <table><thead>${lineHead()}</thead><tbody>${earned ? `<tr class="earned"><td>${t("stubsEarned")}</td><td></td><td class="r"><span class="sub-stubs">${t("stubs", {n: fmt(earned)})}</span></td><td class="r col-stubs">${fmt(earned)}</td><td></td><td class="col-tapes"></td><td class="unit-eff"></td></tr>` : ""}${rows}</tbody>
           <tfoot><tr><td>${t("total")}</td><td></td><td class="r">${money(p.price)}<span class="sub-stubs">${t("stubs", {n: fmt(total)})}</span></td>
           <td class="r col-stubs">${fmt(total)}</td>
-          <td class="r">${pullsText(p.value)}</td><td class="r tapes">${tapesText(p.enc, p.std)}</td><td class="r eff-cell">${rateText(p.value, p.price)}</td></tr></tfoot></table>
+          <td class="r">${pullsText(p.value)}${subTapes(p.enc, p.std)}</td><td class="r tapes col-tapes">${tapesText(p.enc, p.std)}</td><td class="r eff-cell unit-eff">${rateText(p.value, p.price)}</td></tr></tfoot></table>
       </div>
       <div>
         <h3 class="sec" style="margin-top:0">${t("alternatives")}</h3>
