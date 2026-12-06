@@ -87,6 +87,7 @@ button.card:hover{border-color:#55555c}
 .card .name{font-weight:700;font-size:13px;line-height:1.25;min-height:32px}
 .card .stubs{font-size:12px;color:var(--cyan)}
 .card .val{font-size:12px;color:var(--dim)}
+.card .val.gone{text-decoration:line-through;opacity:.6}
 .card .state{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--dim);margin-top:2px}
 .card .state.yes{color:var(--hot)}
 .price{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:6px;background:var(--acc);color:var(--acc-ink);border-radius:999px;text-align:center;font-family:"Arial Black",Impact,sans-serif;font-style:italic;padding:4px 8px;font-size:14px}
@@ -242,7 +243,7 @@ const T = {
     catGift: "Gifts", shelfLimited: "Bundle Shop › Limited-Time Discount", shelfPermanent: "Bundle Shop › Permanent Limited", noteGift: "Tap the ones you've already bought (Grand Vista counts up to 2).",
     stubsEarned: "Stubs already earned", stubsHint: "The total shown on the event page, including anything you've already bought.",
     stubs: "{n} stubs", pulls: "≈{n} pulls", daysLeft: "Days left",
-    double: "Double", wait: "wait {n}d", firstBuy: "{n} Monochrome first buy", shelfDouble: "First-purchase double", shelfSingle: "Regular price", doubleUsed: "Used", perBuy: "{n} Monochrome per buy",
+    double: "Double", wait: "wait {n}d", firstBuy: "{n} Monochrome first buy", doubleUsed: "Used", perBuy: "{n} Monochrome per buy",
     notBought: "Not bought", bought: "Bought", boughtOf: "Bought {a}/{b}", limitTap: "Limit {n}, tap to count",
    
     thBuy: "Buy", thQty: "Qty", thPrice: "Price", thStubs: "Stubs", thPulls: "Pulls", total: "Total",
@@ -263,7 +264,7 @@ const T = {
     catGift: "ギフト", shelfLimited: "パックショップ › 期間限定割引", shelfPermanent: "パックショップ › 常設限定", noteGift: "購入済みのものをタップ（「絶景への招待」は最大2回）。",
     stubsEarned: "獲得済みの記念チケット", stubsHint: "イベント画面に表示されている合計（購入済みの分を含む）。",
     stubs: "{n}枚", pulls: "約{n}回", daysLeft: "残り日数",
-    double: "2倍", wait: "{n}日後", firstBuy: "初回購入でモノクローム{n}", shelfDouble: "初回2倍", shelfSingle: "通常購入", doubleUsed: "使用済み", perBuy: "1回あたりモノクローム{n}",
+    double: "2倍", wait: "{n}日後", firstBuy: "初回購入でモノクローム{n}", doubleUsed: "使用済み", perBuy: "1回あたりモノクローム{n}",
     notBought: "未購入", bought: "購入済み", boughtOf: "購入済み {a}/{b}", limitTap: "上限{n}回・タップで加算",
    
     thBuy: "購入", thQty: "数量", thPrice: "価格", thStubs: "記念チケット", thPulls: "回数", total: "合計",
@@ -284,7 +285,7 @@ const T = {
     catGift: "선물", shelfLimited: "패키지 상점 › 기간 한정 할인", shelfPermanent: "패키지 상점 › 상시 한정", noteGift: "구매한 상품을 탭하세요 (「빼어난 경관의 초대」는 최대 2회).",
     stubsEarned: "획득한 기념 티켓 스텁", stubsHint: "이벤트 화면에 표시된 합계 (이미 구매한 상품 포함).",
     stubs: "스텁 {n}개", pulls: "약 {n}회", daysLeft: "남은 일수",
-    double: "2배", wait: "{n}일 후", firstBuy: "첫 구매 시 모노크롬 {n}", shelfDouble: "첫 구매 2배", shelfSingle: "일반 구매", doubleUsed: "사용 완료", perBuy: "1회당 모노크롬 {n}",
+    double: "2배", wait: "{n}일 후", firstBuy: "첫 구매 시 모노크롬 {n}", doubleUsed: "사용 완료", perBuy: "1회당 모노크롬 {n}",
     notBought: "미구매", bought: "구매함", boughtOf: "구매 {a}/{b}", limitTap: "최대 {n}회, 탭하여 추가",
    
     thBuy: "구매", thQty: "수량", thPrice: "가격", thStubs: "스텁", thPulls: "횟수", total: "합계",
@@ -305,7 +306,7 @@ const T = {
     catGift: "禮盒", shelfLimited: "禮包商店 › 限時優惠", shelfPermanent: "禮包商店 › 常駐限購", noteGift: "點選已購買的禮盒（「盛景邀約」最多2次）。",
     stubsEarned: "已獲得紀念票根", stubsHint: "活動頁面顯示的總數（包含已購買的商品）。",
     stubs: "{n}票根", pulls: "約{n}抽", daysLeft: "剩餘天數",
-    double: "雙倍", wait: "{n}天後", firstBuy: "首次購買得菲林底片{n}", shelfDouble: "首儲雙倍", shelfSingle: "一般購買", doubleUsed: "已使用", perBuy: "每次得菲林底片{n}",
+    double: "雙倍", wait: "{n}天後", firstBuy: "首次購買得菲林底片{n}", doubleUsed: "已使用", perBuy: "每次得菲林底片{n}",
     notBought: "未購買", bought: "已購買", boughtOf: "已購買 {a}/{b}", limitTap: "上限{n}次，點選計數",
    
     thBuy: "購買", thQty: "數量", thPrice: "價格", thStubs: "票根", thPulls: "抽數", total: "合計",
@@ -326,7 +327,7 @@ const T = {
     catGift: "礼盒", shelfLimited: "礼包商店 › 限时优惠", shelfPermanent: "礼包商店 › 常驻限购", noteGift: "点选已购买的礼盒（「盛景邀约」最多2次）。",
     stubsEarned: "已获得纪念票根", stubsHint: "活动页面显示的总数（包含已购买的商品）。",
     stubs: "{n}票根", pulls: "约{n}抽", daysLeft: "剩余天数",
-    double: "双倍", wait: "{n}天后", firstBuy: "首次购买得菲林底片{n}", shelfDouble: "首充双倍", shelfSingle: "普通购买", doubleUsed: "已使用", perBuy: "每次得菲林底片{n}",
+    double: "双倍", wait: "{n}天后", firstBuy: "首次购买得菲林底片{n}", doubleUsed: "已使用", perBuy: "每次得菲林底片{n}",
     notBought: "未购买", bought: "已购买", boughtOf: "已购买 {a}/{b}", limitTap: "上限{n}次，点选计数",
    
     thBuy: "购买", thQty: "数量", thPrice: "价格", thStubs: "票根", thPulls: "抽数", total: "合计",
@@ -667,27 +668,25 @@ function renderTabs(cheapest){
   el.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.target = Number(b.dataset.tier); state.selected = 0; calculate(); });
 }
 
-function monoShelves(){
-  const monos = ITEMS.filter(i => i.cat === "mono");
-  return `<h4>${t("shelfDouble")}</h4><div class="cards">${monos.map(card).join("")}</div>` +
-    `<h4>${t("shelfSingle")}</h4><div class="cards">${monos.map(singleCard).join("")}</div>`;
-}
-function singleCard(it){
-  const perBuy = it.value + it.repeatBonus;
-  return `<div class="card"><div class="eff" title="${t("effNote")}">${rateText(perBuy, it.price)}</div>
+function monoCard(it){
+  const doubled = !!state.double[it.id];
+  const first = it.value * 2, regular = it.value + it.repeatBonus;
+  const ribbon = doubled ? `<div class="ribbon">${t("double")}</div>` : `<div class="ribbon done">${t("doubleUsed")}</div>`;
+  return `<button class="card" data-tap="${it.id}">${ribbon}<div class="eff" title="${t("effNote")}">${rateText(doubled ? first : regular, it.price)}</div>
     <div class="${artClass(it.id)}"><img src="${ICONS[it.id]}" alt=""></div>
     <div class="body">
       <div class="name">${itemName(it)}</div>
       <div class="stubs">${t("stubs", {n: fmt(it.stubs)})}</div>
-      <div class="val">${t("perBuy", {n: fmt(perBuy)})}</div>
+      <div class="val ${doubled ? "" : "gone"}">${t("firstBuy", {n: fmt(first)})} · ${rateText(first, it.price)}</div>
+      <div class="val">${t("perBuy", {n: fmt(regular)})} · ${rateText(regular, it.price)}</div>
       <div class="price">${money(it.price)}</div>
-    </div></div>`;
+    </div></button>`;
 }
 function renderShop(){
   const cards = items => `<div class="cards">${items.map(card).join("")}</div>`;
   const shelf = key => `<h4>${t(key === "limited" ? "shelfLimited" : "shelfPermanent")}</h4>${cards(ITEMS.filter(i => i.shelf === key))}`;
   document.getElementById("shop").innerHTML =
-    `<div class="cat"><h3>${t("catMono")}</h3><p class="note">${t("noteMono")}</p>${monoShelves()}</div>` +
+    `<div class="cat"><h3>${t("catMono")}</h3><p class="note">${t("noteMono")}</p><div class="cards">${ITEMS.filter(i => i.cat === "mono").map(monoCard).join("")}</div></div>` +
     `<div class="cat"><h3>${t("catGift")}</h3><p class="note">${t("noteGift")}</p>${shelf("limited")}${shelf("permanent")}</div>`;
   document.getElementById("fundCards").innerHTML = ITEMS.filter(i => i.cat === "pass" && i.id !== "ik").map(card).join("");
   document.getElementById("ikPrice").textContent = money(byId.ik.price);
@@ -731,20 +730,14 @@ const effText = it => rateText(it.cat === "mono" ? valueFor(it, 1) : it.value, i
 function card(it){
   const owned = ownedCount(it.id);
   const tappable = it.id !== "ik";
-  const used = it.cat === "mono" ? !state.double[it.id] : it.limit && owned >= it.limit;
-  let ribbon = "", stateLine = "";
-  if(it.cat === "mono"){
-    ribbon = used ? `<div class="ribbon done">${t("doubleUsed")}</div>` : `<div class="ribbon">${t("double")}</div>`;
-  } else {
-    const label = !owned ? t("notBought") : it.limit > 1 && owned < it.limit ? t("boughtOf", {a: owned, b: it.limit}) : t("bought");
-    ribbon = `<div class="ribbon ${used ? "done" : "open"}">${label}</div>`;
-    if(it.limit > 1) stateLine = `<div class="state">${t("limitTap", {n: it.limit})}</div>`;
-  }
-  const value = it.cat === "mono"
-    ? t("firstBuy", {n: fmt(it.value * 2)})
-    : `${pullsText(it.value)} · ${T[state.lang].notes[it.id]}`;
+  const used = it.limit && owned >= it.limit;
+  const label = !owned ? t("notBought") : it.limit > 1 && owned < it.limit ? t("boughtOf", {a: owned, b: it.limit}) : t("bought");
+  const ribbon = `<div class="ribbon ${used ? "done" : "open"}">${label}</div>`;
+  const stateLine = it.limit > 1 ? `<div class="state">${t("limitTap", {n: it.limit})}</div>` : "";
+  const note = T[state.lang].notes[it.id];
+  const value = it.value ? `${pullsText(it.value)} · ${note}` : note;
   const tag = tappable ? "button" : "div";
-  return `<${tag} class="card ${used ? "used" : ""}" ${tappable ? `data-tap="${it.id}"` : ""}>${ribbon}<div class="eff" title="${t("effNote")}">${it.cat === "mono" ? rateText(it.value * 2, it.price) : effText(it)}</div>
+  return `<${tag} class="card ${used ? "used" : ""}" ${tappable ? `data-tap="${it.id}"` : ""}>${ribbon}<div class="eff" title="${t("effNote")}">${effText(it)}</div>
     <div class="${artClass(it.id)}"><img src="${ICONS[it.id]}" alt=""></div>
     <div class="body">
       <div class="name">${itemName(it)}</div>
