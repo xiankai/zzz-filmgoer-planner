@@ -937,7 +937,8 @@ function renderTally(items){
   const total = Math.min(15000, earned + plan.stubs);
   const reached = total >= state.target;
   const status = reached ? t("goalSpare", {n: fmt(total - state.target)}) : t("goalShort", {n: fmt(state.target - total)});
-  const presets = state.plans.map((x, i) => altCard(x, "", `data-preset="${i}"`)).join("");
+  const matches = x => { const q = qtyFromPlan(x); return items.every(it => (q[it.id] || 0) === (state.customQty[it.id] || 0)); };
+  const presets = state.plans.map((x, i) => { const on = matches(x); return altCard(x, on ? "on" : "", `data-preset="${i}" aria-pressed="${on}"`); }).join("");
   const el = document.getElementById("tally");
   el.innerHTML = `
     <div class="tally-head"><h3 class="sec">${t("yourPlan")}</h3><button class="clear" id="customClear">${t("clear")}</button></div>
