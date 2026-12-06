@@ -25,6 +25,9 @@ body{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
 h1,h2,h3,.disp{font-family:"Arial Black","Helvetica Neue",Impact,"Hiragino Sans","PingFang TC","Apple SD Gothic Neo","Noto Sans CJK JP",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.02em;margin:0}
 h1{font-size:30px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.ends{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--dim);white-space:nowrap}
+.ends.soon{border-color:var(--hot);color:var(--hot)}
 h1 .tag{background:var(--acc);color:var(--acc-ink);padding:2px 12px;border-radius:999px;transform:skewX(-12deg);font-size:16px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .tab{background:var(--panel2);border:2px solid var(--line);color:var(--text);padding:8px 16px;border-radius:999px;cursor:pointer;transform:skewX(-12deg);font:inherit}
@@ -92,6 +95,10 @@ button.card{cursor:pointer}
 button.card:hover{border-color:#55555c}
 .card.used .art,.card.used .name,.card.used .stubs,.card.used .val{opacity:.45}
 .card .art{height:112px;background:#e9e9e9;overflow:hidden}
+.tick{position:absolute;z-index:1;right:8px;top:82px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.card.on .tick{background:var(--acc);border-color:var(--acc)}
+.card.on .tick::after{content:"";width:9px;height:5px;border:solid var(--acc-ink);border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg)}
+.card .hint{font-size:11px;color:var(--dim);line-height:1.3}
 .card .art img{width:100%;height:100%;object-fit:cover;display:block}
 .card .art.wide img{object-position:50% 30%}
 .card .art.item img{object-fit:contain;padding:10px;box-sizing:border-box}
@@ -191,7 +198,7 @@ td.tapes{white-space:nowrap}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><span data-t="title"></span> <span class="tag" data-t="tag"></span></h1>
+    <div class="brand"><h1><span data-t="title"></span> <span class="tag" data-t="tag"></span></h1><span class="ends" id="ends"></span></div>
     <div class="toggles">
       <label class="cur" data-t-title="language"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="vh" data-t="language"></span><select id="langSel"></select></label>
       <label class="cur" data-t-title="currency"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5h-5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-5M12 6.5v11"/></svg><span class="vh" data-t="currency"></span><select id="curSel"></select></label>
@@ -225,6 +232,7 @@ td.tapes{white-space:nowrap}
             <div class="stubs" id="ikStubs"></div>
             <div class="val" id="ikVal"></div>
             <label class="mini"><span data-t="daysLeft"></span> <input type="number" id="ikDays" min="0" max="400" value="0"></label>
+            <div class="hint" data-t="hintDaysLeft"></div>
             <div class="price" id="ikPrice"></div>
           </div>
         </div>
@@ -273,7 +281,7 @@ const T = {
     notBought: "Not bought", bought: "Bought", boughtOf: "Bought {a}/{b}", limitTap: "Limit {n}, tap to count",
    
     thBuy: "Buy", thQty: "Qty", thPrice: "Price", thStubs: "Stubs", thPulls: "Pulls", total: "Total",
-    modeRoute: "Optimal route", presets: "Start from a preset", thTapes: "Tapes", legEnc: "Encrypted Master Tapes", custom: "Custom plan", yourPlan: "Your plan", clear: "Clear", goalShort: "{n} stubs short of the goal", goalSpare: "Goal reached, {n} stubs to spare", ikPickLabel: "Inter-Knot to purchase", today: "max today", preferLimited: "Prefer limited-time packs", hintPreferLimited: "Best value buys passes and limited packs first", hintCountStd: "Breaks ties toward more standard tapes; pulls stay limited", countStd: "Count standard Master Tapes", alternatives: "Alternatives", cheapest: "cheapest", best: "best value", tagMono: "most Monochrome", legPulls: "Limited pulls", legMono: "Monochrome", legStd: "Standard pulls", legIk: "Inter-Knot", tapeCredit: "Tape icons come from the game-data extracts on genshin-builds.com.", effNote: "The % on each card is its limited-banner pulls per spend, with Monochrome ×60 at no bonus as 100%. Standard Master Tapes are left out.",
+    modeRoute: "Optimal route", presets: "Start from a preset", thTapes: "Tapes", legEnc: "Encrypted Master Tapes", custom: "Custom plan", yourPlan: "Your plan", clear: "Clear", goalShort: "{n} stubs short of the goal", goalSpare: "Goal reached, {n} stubs to spare", ikPickLabel: "Inter-Knot to purchase", today: "max today", preferLimited: "Prefer limited-time packs", hintDaysLeft: "0 if you have none; this limits how many you can buy", ends: "Ends {d} · {n} days left", ended: "Event ended", hintPreferLimited: "Best value buys passes and limited packs first", hintCountStd: "Breaks ties toward more standard tapes; pulls stay limited", countStd: "Count standard Master Tapes", alternatives: "Alternatives", cheapest: "cheapest", best: "best value", tagMono: "most Monochrome", legPulls: "Limited pulls", legMono: "Monochrome", legStd: "Standard pulls", legIk: "Inter-Knot", tapeCredit: "Tape icons come from the game-data extracts on genshin-builds.com.", effNote: "The % on each card is its limited-banner pulls per spend, with Monochrome ×60 at no bonus as 100%. Standard Master Tapes are left out.",
     reached: "reached", outOfReach: "out of reach",
     unlocked: "You're at {n} stubs: {r} is already unlocked.", noRoute: "Nothing in the shop reaches {t} stubs from {n}.",
     notes: {ik: "300 now + 90/day", bpG: "680 Polychrome + 4 Encrypted Master Tapes (maxed track)", bpP: "880 Polychrome + 4 Encrypted Master Tapes (maxed track)", bpU: "+200 Polychrome, +10 levels", gWel: "2 Master Tapes + A-Rank W-Engine", gDaw: "240 Monochrome + 760 Polychrome over 10 logins", gSin: "5 Master Tapes", gFav: "5 Master + 5 Encrypted Master Tapes", gExc: "10 Encrypted Master Tapes", gGra: "10 Encrypted Master Tapes + 10,000 Dennies"},
@@ -294,7 +302,7 @@ const T = {
     notBought: "未購入", bought: "購入済み", boughtOf: "購入済み {a}/{b}", limitTap: "上限{n}回・タップで加算",
    
     thBuy: "購入", thQty: "数量", thPrice: "価格", thStubs: "記念チケット", thPulls: "回数", total: "合計",
-    modeRoute: "最適ルート", presets: "プリセットから始める", thTapes: "テープ", legEnc: "暗号化マスターテープ", custom: "カスタムプラン", yourPlan: "あなたのプラン", clear: "クリア", goalShort: "目標まであと{n}枚", goalSpare: "目標達成（{n}枚の余り）", ikPickLabel: "購入する会員権", today: "本日上限", preferLimited: "期間限定パックを優先", hintPreferLimited: "コスパ最良でパスと限定パックを先に購入", hintCountStd: "同点なら恒常テープが多い方へ（ガチャ数は限定のみ）", countStd: "恒常マスターテープも数える", alternatives: "他の候補", cheapest: "最安", best: "コスパ最良", tagMono: "モノクローム最多", legPulls: "限定回数", legMono: "モノクローム", legStd: "恒常回数", legIk: "会員権", tapeCredit: "テープのアイコンはgenshin-builds.comのゲームデータ抽出によるものです。", effNote: "カード右上の%は、限定調律に使える回数の購入額あたりの効率です（ボーナスなしのモノクローム×60＝100%）。恒常用マスターテープは含みません。",
+    modeRoute: "最適ルート", presets: "プリセットから始める", thTapes: "テープ", legEnc: "暗号化マスターテープ", custom: "カスタムプラン", yourPlan: "あなたのプラン", clear: "クリア", goalShort: "目標まであと{n}枚", goalSpare: "目標達成（{n}枚の余り）", ikPickLabel: "購入する会員権", today: "本日上限", preferLimited: "期間限定パックを優先", hintDaysLeft: "未加入なら0。購入できる数が変わります", ends: "{d}終了・残り{n}日", ended: "イベント終了", hintPreferLimited: "コスパ最良でパスと限定パックを先に購入", hintCountStd: "同点なら恒常テープが多い方へ（ガチャ数は限定のみ）", countStd: "恒常マスターテープも数える", alternatives: "他の候補", cheapest: "最安", best: "コスパ最良", tagMono: "モノクローム最多", legPulls: "限定回数", legMono: "モノクローム", legStd: "恒常回数", legIk: "会員権", tapeCredit: "テープのアイコンはgenshin-builds.comのゲームデータ抽出によるものです。", effNote: "カード右上の%は、限定調律に使える回数の購入額あたりの効率です（ボーナスなしのモノクローム×60＝100%）。恒常用マスターテープは含みません。",
     reached: "達成済み", outOfReach: "届きません",
     unlocked: "記念チケット{n}枚：{r}は獲得済みです。", noRoute: "{n}枚から{t}枚に届く組み合わせがありません。",
     notes: {ik: "即時300＋毎日90", bpG: "ポリクローム680＋暗号化マスターテープ×4（報酬完走時）", bpP: "ポリクローム880＋暗号化マスターテープ×4（報酬完走時）", bpU: "ポリクローム+200・+10レベル", gWel: "マスターテープ×2＋A級音動機", gDaw: "10日ログインでモノクローム240＋ポリクローム760", gSin: "マスターテープ×5", gFav: "マスターテープ×5＋暗号化マスターテープ×5", gExc: "暗号化マスターテープ×10", gGra: "暗号化マスターテープ×10＋ディニー×10,000"},
@@ -315,7 +323,7 @@ const T = {
     notBought: "미구매", bought: "구매함", boughtOf: "구매 {a}/{b}", limitTap: "최대 {n}회, 탭하여 추가",
    
     thBuy: "구매", thQty: "수량", thPrice: "가격", thStubs: "스텁", thPulls: "횟수", total: "합계",
-    modeRoute: "최적 루트", presets: "프리셋에서 시작", thTapes: "테이프", legEnc: "암호화 마스터 테이프", custom: "직접 구성", yourPlan: "내 플랜", clear: "초기화", goalShort: "목표까지 {n}개 부족", goalSpare: "목표 달성, {n}개 남음", ikPickLabel: "구매할 회원", today: "오늘 최대", preferLimited: "기간 한정 패키지 우선", hintPreferLimited: "가성비 최고 루트가 패스·한정 패키지를 먼저 구매", hintCountStd: "동률이면 상시 테이프가 많은 쪽으로 (뽑기 수는 한정만)", countStd: "상시 마스터 테이프 포함", alternatives: "다른 후보", cheapest: "최저가", best: "가성비 최고", tagMono: "모노크롬 최다", legPulls: "한정 횟수", legMono: "모노크롬", legStd: "상시 횟수", legIk: "회원", tapeCredit: "테이프 아이콘은 genshin-builds.com의 게임 데이터 추출본에서 가져왔습니다.", effNote: "카드 오른쪽 위 %는 한정 조율에 쓸 수 있는 뽑기 수의 지출 대비 효율입니다 (보너스 없는 모노크롬 x60 = 100%). 상시용 마스터 테이프는 제외합니다.",
+    modeRoute: "최적 루트", presets: "프리셋에서 시작", thTapes: "테이프", legEnc: "암호화 마스터 테이프", custom: "직접 구성", yourPlan: "내 플랜", clear: "초기화", goalShort: "목표까지 {n}개 부족", goalSpare: "목표 달성, {n}개 남음", ikPickLabel: "구매할 회원", today: "오늘 최대", preferLimited: "기간 한정 패키지 우선", hintDaysLeft: "없으면 0. 구매 가능한 수가 달라집니다", ends: "{d} 종료 · {n}일 남음", ended: "이벤트 종료", hintPreferLimited: "가성비 최고 루트가 패스·한정 패키지를 먼저 구매", hintCountStd: "동률이면 상시 테이프가 많은 쪽으로 (뽑기 수는 한정만)", countStd: "상시 마스터 테이프 포함", alternatives: "다른 후보", cheapest: "최저가", best: "가성비 최고", tagMono: "모노크롬 최다", legPulls: "한정 횟수", legMono: "모노크롬", legStd: "상시 횟수", legIk: "회원", tapeCredit: "테이프 아이콘은 genshin-builds.com의 게임 데이터 추출본에서 가져왔습니다.", effNote: "카드 오른쪽 위 %는 한정 조율에 쓸 수 있는 뽑기 수의 지출 대비 효율입니다 (보너스 없는 모노크롬 x60 = 100%). 상시용 마스터 테이프는 제외합니다.",
     reached: "달성", outOfReach: "도달 불가",
     unlocked: "스텁 {n}개: {r} 이미 달성했습니다.", noRoute: "{n}개에서 {t}개에 도달하는 조합이 없습니다.",
     notes: {ik: "즉시 300 + 매일 90", bpG: "폴리크롬 680 + 암호화 마스터 테이프 x4 (보상 완주 시)", bpP: "폴리크롬 880 + 암호화 마스터 테이프 x4 (보상 완주 시)", bpU: "폴리크롬 +200, +10레벨", gWel: "마스터 테이프 x2 + A급 W-엔진", gDaw: "10일 로그인 시 모노크롬 240 + 폴리크롬 760", gSin: "마스터 테이프 x5", gFav: "마스터 테이프 x5 + 암호화 마스터 테이프 x5", gExc: "암호화 마스터 테이프 x10", gGra: "암호화 마스터 테이프 x10 + 디니 x10,000"},
@@ -336,7 +344,7 @@ const T = {
     notBought: "未購買", bought: "已購買", boughtOf: "已購買 {a}/{b}", limitTap: "上限{n}次，點選計數",
    
     thBuy: "購買", thQty: "數量", thPrice: "價格", thStubs: "票根", thPulls: "抽數", total: "合計",
-    modeRoute: "最佳路線", presets: "從預設方案開始", thTapes: "母帶", legEnc: "加密母帶", custom: "自訂方案", yourPlan: "我的方案", clear: "清除", goalShort: "距離目標還差{n}紀念票根", goalSpare: "已達成目標，多出{n}紀念票根", ikPickLabel: "購買會員數", today: "今日上限", preferLimited: "優先限時禮包", hintPreferLimited: "最划算路線先買通行證與限時禮包", hintCountStd: "同分時選常駐母帶較多者（抽數只算限定）", countStd: "計入常駐原裝母帶", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽數", legMono: "菲林底片", legStd: "常駐抽數", legIk: "會員", tapeCredit: "母帶圖示取自genshin-builds.com的遊戲資料擷取。", effNote: "卡片右上角的%為可用於限定調頻的抽數相對花費的效率（無加贈的菲林底片×60＝100%），不計常駐用原裝母帶。",
+    modeRoute: "最佳路線", presets: "從預設方案開始", thTapes: "母帶", legEnc: "加密母帶", custom: "自訂方案", yourPlan: "我的方案", clear: "清除", goalShort: "距離目標還差{n}紀念票根", goalSpare: "已達成目標，多出{n}紀念票根", ikPickLabel: "購買會員數", today: "今日上限", preferLimited: "優先限時禮包", hintDaysLeft: "沒有請填0，會影響可購買數量", ends: "{d}結束・剩餘{n}天", ended: "活動已結束", hintPreferLimited: "最划算路線先買通行證與限時禮包", hintCountStd: "同分時選常駐母帶較多者（抽數只算限定）", countStd: "計入常駐原裝母帶", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽數", legMono: "菲林底片", legStd: "常駐抽數", legIk: "會員", tapeCredit: "母帶圖示取自genshin-builds.com的遊戲資料擷取。", effNote: "卡片右上角的%為可用於限定調頻的抽數相對花費的效率（無加贈的菲林底片×60＝100%），不計常駐用原裝母帶。",
     reached: "已達成", outOfReach: "無法達成",
     unlocked: "已有{n}紀念票根：{r}已解鎖。", noRoute: "從{n}無法湊到{t}紀念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋加密母帶×4（獎勵全領）", bpP: "菲林880＋加密母帶×4（獎勵全領）", bpU: "菲林+200，+10級", gWel: "原裝母帶×2＋A級音擎", gDaw: "登入10天得菲林底片240＋菲林760", gSin: "原裝母帶×5", gFav: "原裝母帶×5＋加密母帶×5", gExc: "加密母帶×10", gGra: "加密母帶×10＋丁尼×10,000"},
@@ -357,7 +365,7 @@ const T = {
     notBought: "未购买", bought: "已购买", boughtOf: "已购买 {a}/{b}", limitTap: "上限{n}次，点选计数",
    
     thBuy: "购买", thQty: "数量", thPrice: "价格", thStubs: "票根", thPulls: "抽数", total: "合计",
-    modeRoute: "最佳路线", presets: "从预设方案开始", thTapes: "母带", legEnc: "加密母带", custom: "自定义方案", yourPlan: "我的方案", clear: "清除", goalShort: "距离目标还差{n}纪念票根", goalSpare: "已达成目标，多出{n}纪念票根", ikPickLabel: "购买会员数", today: "今日上限", preferLimited: "优先限时礼包", hintPreferLimited: "最划算路线先买通行证与限时礼包", hintCountStd: "同分时选常驻母带较多者（抽数只算限定）", countStd: "计入常驻原装母带", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽数", legMono: "菲林底片", legStd: "常驻抽数", legIk: "会员", tapeCredit: "母带图标取自genshin-builds.com的游戏数据提取。", effNote: "卡片右上角的%为可用于限定调频的抽数相对花费的效率（无加赠的菲林底片×60＝100%），不计常驻用原装母带。",
+    modeRoute: "最佳路线", presets: "从预设方案开始", thTapes: "母带", legEnc: "加密母带", custom: "自定义方案", yourPlan: "我的方案", clear: "清除", goalShort: "距离目标还差{n}纪念票根", goalSpare: "已达成目标，多出{n}纪念票根", ikPickLabel: "购买会员数", today: "今日上限", preferLimited: "优先限时礼包", hintDaysLeft: "没有请填0，会影响可购买数量", ends: "{d}结束・剩余{n}天", ended: "活动已结束", hintPreferLimited: "最划算路线先买通行证与限时礼包", hintCountStd: "同分时选常驻母带较多者（抽数只算限定）", countStd: "计入常驻原装母带", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽数", legMono: "菲林底片", legStd: "常驻抽数", legIk: "会员", tapeCredit: "母带图标取自genshin-builds.com的游戏数据提取。", effNote: "卡片右上角的%为可用于限定调频的抽数相对花费的效率（无加赠的菲林底片×60＝100%），不计常驻用原装母带。",
     reached: "已达成", outOfReach: "无法达成",
     unlocked: "已有{n}纪念票根：{r}已解锁。", noRoute: "从{n}无法凑到{t}纪念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋加密母带×4（奖励全领）", bpP: "菲林880＋加密母带×4（奖励全领）", bpU: "菲林+200，+10级", gWel: "原装母带×2＋A级音擎", gDaw: "登录10天得菲林底片240＋菲林760", gSin: "原装母带×5", gFav: "原装母带×5＋加密母带×5", gExc: "加密母带×10", gGra: "加密母带×10＋丁尼×10,000"},
@@ -449,11 +457,20 @@ function applyLang(){
   document.getElementById("root").lang = state.lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-t-title]").forEach(el => el.title = t(el.dataset.tTitle));
+  renderEnds();
   document.getElementById("foot").textContent = `${t("foot")}\n${t("effNote")}\n${t("tapeCredit")}`;
   document.getElementById("ikName").textContent = NAMES[state.lang].ik;
   document.getElementById("ikStubs").textContent = t("stubs", {n: fmt(byId.ik.stubs)});
   document.getElementById("ikVal").textContent = `${pullsText(byId.ik.value)} · ${T[state.lang].notes.ik}`;
   document.title = t("docTitle");
+}
+function renderEnds(){
+  const el = document.getElementById("ends");
+  const ended = new Date() >= EVENT_END;
+  const n = eventDaysLeft();
+  const d = EVENT_END.toLocaleDateString(state.lang, {month:"short", day:"numeric"});
+  el.textContent = ended ? t("ended") : t("ends", {d, n});
+  el.classList.toggle("soon", !ended && n < 7);
 }
 const eventDaysLeft = () => Math.max(0, Math.floor((EVENT_END - new Date()) / 86400000));
 const ownedCount = id => state.owned[id] || 0;
@@ -698,7 +715,8 @@ function renderTabs(routePrice){
   el.innerHTML = TIERS.map(tier => {
     const price = routePrice[tier.stubs];
     const sub = price === 0 ? t("reached") : price == null ? t("outOfReach") : money(price);
-    return `<button class="tab ${tier.stubs === state.target ? "on" : ""}" data-tier="${tier.stubs}"><span><span class="n">${fmt(tier.stubs)}</span><span class="rwd">${tierShort(tier)}</span><span class="y">${sub}</span></span></button>`;
+    const on = tier.stubs === state.target;
+    return `<button class="tab ${on ? "on" : ""}" data-tier="${tier.stubs}" aria-pressed="${on}"><span><span class="n">${fmt(tier.stubs)}</span><span class="rwd">${tierShort(tier)}</span><span class="y">${sub}</span></span></button>`;
   }).join("");
   el.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.target = Number(b.dataset.tier); state.selected = 0; calculate(); });
 }
@@ -707,8 +725,8 @@ function monoCard(it){
   const doubled = !!state.double[it.id];
   const first = it.value * 2, regular = it.value + it.repeatBonus;
   const ribbon = doubled ? `<div class="ribbon">${t("double")}</div>` : `<div class="ribbon done">${t("doubleUsed")}</div>`;
-  return `<button class="card" data-tap="${it.id}">${ribbon}<div class="eff" title="${t("effNote")}">${rateText(doubled ? first : regular, it.price)}</div>
-    <div class="${artClass(it.id)}"><img src="${ICONS[it.id]}" alt=""></div>
+  return `<button class="card ${doubled ? "" : "on"}" data-tap="${it.id}" aria-pressed="${!doubled}">${ribbon}<div class="eff" title="${t("effNote")}">${rateText(doubled ? first : regular, it.price)}</div>
+    <div class="${artClass(it.id)}"><img src="${ICONS[it.id]}" alt=""></div>${TICK}
     <div class="body">
       <div class="name">${itemName(it)}</div>
       <div class="stubs">${t("stubs", {n: fmt(it.stubs)})}</div>
@@ -762,6 +780,7 @@ function rateText(pullsGot, spent){
   return `${fmt(Math.round(pullsGot / spent / baseRate * 100))}%`;
 }
 const effText = it => rateText(it.cat === "mono" ? valueFor(it, 1) : it.value, it.price);
+const TICK = `<span class="tick" aria-hidden="true"></span>`;
 function card(it){
   const owned = ownedCount(it.id);
   const tappable = it.id !== "ik";
@@ -772,8 +791,9 @@ function card(it){
   const note = T[state.lang].notes[it.id];
   const value = it.value ? `${pullsText(it.value)} · ${note}` : note;
   const tag = tappable ? "button" : "div";
-  return `<${tag} class="card ${used ? "used" : ""}" ${tappable ? `data-tap="${it.id}"` : ""}>${ribbon}<div class="eff" title="${t("effNote")}">${effText(it)}</div>
-    <div class="${artClass(it.id)}"><img src="${ICONS[it.id]}" alt=""></div>
+  const pressed = tappable ? `data-tap="${it.id}" aria-pressed="${owned > 0}"` : "";
+  return `<${tag} class="card ${used ? "used" : ""} ${owned ? "on" : ""}" ${pressed}>${ribbon}<div class="eff" title="${t("effNote")}">${effText(it)}</div>
+    <div class="${artClass(it.id)}"><img src="${ICONS[it.id]}" alt=""></div>${tappable ? TICK : ""}
     <div class="body">
       <div class="name">${itemName(it)}</div>
       <div class="stubs">${t("stubs", {n: fmt(it.stubs)})}</div>
