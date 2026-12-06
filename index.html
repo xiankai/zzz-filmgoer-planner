@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='36' rx='6' fill='%23d8ff1f' transform='rotate(-12 32 32)'/%3E%3Cpath d='M22 18v28' stroke='%23111' stroke-width='3' stroke-dasharray='4 4' transform='rotate(-12 32 32)'/%3E%3Ctext x='40' y='40' font-family='Arial Black,Arial' font-weight='900' font-size='20' text-anchor='middle' fill='%23111' transform='rotate(-12 32 32)'%3EZ%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xiankai.github.io/zzz-filmgoer-planner/">
+<meta property="og:title" content="ZZZ 3.4 Filmgoer Planner">
+<meta property="og:description" content="Plan the cheapest top-ups for the Zenless Zone Zero 3.4 Filmgoer Thank-You Gift event: the best route to each ticket stub milestone, with official prices in 20 currencies.">
+<meta property="og:image" content="https://xiankai.github.io/zzz-filmgoer-planner/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>ZZZ 3.4 Filmgoer Thank-You Gift Calculator</title>
 <meta name="description" content="Plan the cheapest top-ups for the Zenless Zone Zero 3.4 Filmgoer Thank-You Gift (screening reward) event: ticket stub milestones up to the free S-Rank Agent and W-Engine, with official prices in 20 currencies.">
 <style>
@@ -174,7 +183,9 @@ td.tapes{white-space:nowrap}
 .alt .tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
 .sec{font-size:13px;margin:16px 0 8px;color:var(--acc)}
 .empty{color:var(--dim);padding:18px;text-align:center;border:2px dashed var(--line);border-radius:14px}
-.foot{color:var(--dim);font-size:12px;margin-top:8px;line-height:1.5;white-space:pre-line}
+.foot{color:var(--dim);font-size:12px;margin-top:8px;line-height:1.5}
+.foot summary{cursor:pointer;width:max-content}
+.foot p{white-space:pre-line;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -236,7 +247,7 @@ td.tapes{white-space:nowrap}
     <div id="result"></div>
   </section>
 
-  <p class="foot" id="foot"></p>
+  <details class="foot"><summary data-t="sources"></summary><p id="foot"></p></details>
 </div>
 <button type="button" class="routebar" id="routeBar" hidden></button>
 
@@ -263,11 +274,11 @@ const T = {
    
     thBuy: "Buy", thQty: "Qty", thPrice: "Price", thStubs: "Stubs", thPulls: "Pulls", total: "Total",
     modeRoute: "Optimal route", presets: "Start from a preset", thTapes: "Tapes", legEnc: "Encrypted Master Tapes", custom: "Custom plan", yourPlan: "Your plan", clear: "Clear", goalShort: "{n} stubs short of the goal", goalSpare: "Goal reached, {n} stubs to spare", ikPickLabel: "Inter-Knot to purchase", today: "max today", preferLimited: "Prefer limited-time packs", hintPreferLimited: "Best value buys passes and limited packs first", hintCountStd: "Breaks ties toward more standard tapes; pulls stay limited", countStd: "Count standard Master Tapes", alternatives: "Alternatives", cheapest: "cheapest", best: "best value", tagMono: "most Monochrome", legPulls: "Limited pulls", legMono: "Monochrome", legStd: "Standard pulls", legIk: "Inter-Knot", tapeCredit: "Tape icons come from the game-data extracts on genshin-builds.com.", effNote: "The % on each card is its limited-banner pulls per spend, with Monochrome ×60 at no bonus as 100%. Standard Master Tapes are left out.",
-    reached: "reached", outOfReach: "out of reach", from: "from {p}",
+    reached: "reached", outOfReach: "out of reach",
     unlocked: "You're at {n} stubs: {r} is already unlocked.", noRoute: "Nothing in the shop reaches {t} stubs from {n}.",
     notes: {ik: "300 now + 90/day", bpG: "680 Polychrome + 4 Encrypted Master Tapes (maxed track)", bpP: "880 Polychrome + 4 Encrypted Master Tapes (maxed track)", bpU: "+200 Polychrome, +10 levels", gWel: "2 Master Tapes + A-Rank W-Engine", gDaw: "240 Monochrome + 760 Polychrome over 10 logins", gSin: "5 Master Tapes", gFav: "5 Master + 5 Encrypted Master Tapes", gExc: "10 Encrypted Master Tapes", gGra: "10 Encrypted Master Tapes + 10,000 Dennies"},
     tiers: [["Ether Battery ×2", "Ether Battery ×2"], ["Tuning Calibrator", "Tuning Calibrator ×1"], ["Proxy accessories", "Proxy accessories"], ["Resonating Core ×2", "Resonating Core ×2"], ["S-Rank W-Engine", "Pick 1 limited S-Rank W-Engine"], ["S-Rank Agent", "Pick 1 limited S-Rank Agent"], ["Sunbringer cosmetics", "Sunbringer wallpaper, theme, namecard"]],
-    foot: "Prices, Monochrome bonuses and the Premium Plan discount come from the official HoYoverse Top-Up Center (fetched 2026-12-02), which supports these 20 currencies.\nApp-store prices on iOS and Android can differ, and web purchases count toward the event once you log in to receive them.\nCurrency follows your timezone and language follows your browser until you choose.\nGift contents and limits come from the official 3.4 store notice.\nCity Fund values assume you max the track, which gives 4 Encrypted Master Tapes.\nEncore Invitation (returning players) and Hollow Foray Supply (new accounts) are left out.\nPack icons come from the Top-Up Center and the event art from the official 3.4 notice on zenless.hoyoverse.com; all game assets belong to HoYoverse.\nUnofficial fan tool, built with Claude Code.",
+    sources: "Sources & assumptions", foot: "Prices, Monochrome bonuses and the Premium Plan discount come from the official HoYoverse Top-Up Center (fetched 2026-12-02), which supports these 20 currencies.\nApp-store prices on iOS and Android can differ, and web purchases count toward the event once you log in to receive them.\nCurrency follows your timezone and language follows your browser until you choose.\nGift contents and limits come from the official 3.4 store notice.\nCity Fund values assume you max the track, which gives 4 Encrypted Master Tapes.\nEncore Invitation (returning players) and Hollow Foray Supply (new accounts) are left out.\nPack icons come from the Top-Up Center and the event art from the official 3.4 notice on zenless.hoyoverse.com; all game assets belong to HoYoverse.\nUnofficial fan tool, built with Claude Code.",
   },
   ja: {
     langName: "日本語", title: "上映御礼プランナー", tag: "ゼンゼロ 3.4", docTitle: "ゼンゼロ 3.4 上映御礼 計算ツール",
@@ -284,11 +295,11 @@ const T = {
    
     thBuy: "購入", thQty: "数量", thPrice: "価格", thStubs: "記念チケット", thPulls: "回数", total: "合計",
     modeRoute: "最適ルート", presets: "プリセットから始める", thTapes: "テープ", legEnc: "暗号化マスターテープ", custom: "カスタムプラン", yourPlan: "あなたのプラン", clear: "クリア", goalShort: "目標まであと{n}枚", goalSpare: "目標達成（{n}枚の余り）", ikPickLabel: "購入する会員権", today: "本日上限", preferLimited: "期間限定パックを優先", hintPreferLimited: "コスパ最良でパスと限定パックを先に購入", hintCountStd: "同点なら恒常テープが多い方へ（ガチャ数は限定のみ）", countStd: "恒常マスターテープも数える", alternatives: "他の候補", cheapest: "最安", best: "コスパ最良", tagMono: "モノクローム最多", legPulls: "限定回数", legMono: "モノクローム", legStd: "恒常回数", legIk: "会員権", tapeCredit: "テープのアイコンはgenshin-builds.comのゲームデータ抽出によるものです。", effNote: "カード右上の%は、限定調律に使える回数の購入額あたりの効率です（ボーナスなしのモノクローム×60＝100%）。恒常用マスターテープは含みません。",
-    reached: "達成済み", outOfReach: "届きません", from: "{p}〜",
+    reached: "達成済み", outOfReach: "届きません",
     unlocked: "記念チケット{n}枚：{r}は獲得済みです。", noRoute: "{n}枚から{t}枚に届く組み合わせがありません。",
     notes: {ik: "即時300＋毎日90", bpG: "ポリクローム680＋暗号化マスターテープ×4（報酬完走時）", bpP: "ポリクローム880＋暗号化マスターテープ×4（報酬完走時）", bpU: "ポリクローム+200・+10レベル", gWel: "マスターテープ×2＋A級音動機", gDaw: "10日ログインでモノクローム240＋ポリクローム760", gSin: "マスターテープ×5", gFav: "マスターテープ×5＋暗号化マスターテープ×5", gExc: "暗号化マスターテープ×10", gGra: "暗号化マスターテープ×10＋ディニー×10,000"},
     tiers: [["エーテル電池×2", "エーテル電池×2"], ["調律チューナー", "調律チューナー×1"], ["プロキシアクセサリー", "プロキシアクセサリー"], ["共振ガジェット×2", "共振ガジェット×2"], ["S級音動機", "限定S級音動機を1つ選択"], ["S級エージェント", "限定S級エージェントを1人選択"], ["サンブリンガー着せ替え", "サンブリンガーのライブ壁紙・着せ替え・名刺"]],
-    foot: "価格・モノクロームのボーナス・プレミアムプランの割引は、HoYoverse公式チャージセンター（2026-12-02取得、20通貨対応）によるものです。\niOS・Androidのストア価格は異なる場合があります。\nゲーム外チャージは、ゲームにログインして反映された時点でカウントされます。\n通貨はタイムゾーン、言語はブラウザ設定から自動選択されます（選択すると固定）。\nギフトの内容と購入上限は3.4公式ストアのお知らせによります。\nエリーファンドの価値は報酬を最後まで受け取る前提です（暗号化マスターテープ×4）。\n復帰者限定・新規限定の商品は除外しています。\nパックのアイコンはチャージセンター、イベント画像はzenless.hoyoverse.comの3.4公式お知らせから取得しています。\nゲーム素材の権利はHoYoverseに帰属します。\n非公式のファンツールで、Claude Codeで作成しました。",
+    sources: "出典と前提", foot: "価格・モノクロームのボーナス・プレミアムプランの割引は、HoYoverse公式チャージセンター（2026-12-02取得、20通貨対応）によるものです。\niOS・Androidのストア価格は異なる場合があります。\nゲーム外チャージは、ゲームにログインして反映された時点でカウントされます。\n通貨はタイムゾーン、言語はブラウザ設定から自動選択されます（選択すると固定）。\nギフトの内容と購入上限は3.4公式ストアのお知らせによります。\nエリーファンドの価値は報酬を最後まで受け取る前提です（暗号化マスターテープ×4）。\n復帰者限定・新規限定の商品は除外しています。\nパックのアイコンはチャージセンター、イベント画像はzenless.hoyoverse.comの3.4公式お知らせから取得しています。\nゲーム素材の権利はHoYoverseに帰属します。\n非公式のファンツールで、Claude Codeで作成しました。",
   },
   ko: {
     langName: "한국어", title: "시사회 답례 플래너", tag: "젠레스 3.4", docTitle: "젠레스 3.4 시사회 답례 계산기",
@@ -305,11 +316,11 @@ const T = {
    
     thBuy: "구매", thQty: "수량", thPrice: "가격", thStubs: "스텁", thPulls: "횟수", total: "합계",
     modeRoute: "최적 루트", presets: "프리셋에서 시작", thTapes: "테이프", legEnc: "암호화 마스터 테이프", custom: "직접 구성", yourPlan: "내 플랜", clear: "초기화", goalShort: "목표까지 {n}개 부족", goalSpare: "목표 달성, {n}개 남음", ikPickLabel: "구매할 회원", today: "오늘 최대", preferLimited: "기간 한정 패키지 우선", hintPreferLimited: "가성비 최고 루트가 패스·한정 패키지를 먼저 구매", hintCountStd: "동률이면 상시 테이프가 많은 쪽으로 (뽑기 수는 한정만)", countStd: "상시 마스터 테이프 포함", alternatives: "다른 후보", cheapest: "최저가", best: "가성비 최고", tagMono: "모노크롬 최다", legPulls: "한정 횟수", legMono: "모노크롬", legStd: "상시 횟수", legIk: "회원", tapeCredit: "테이프 아이콘은 genshin-builds.com의 게임 데이터 추출본에서 가져왔습니다.", effNote: "카드 오른쪽 위 %는 한정 조율에 쓸 수 있는 뽑기 수의 지출 대비 효율입니다 (보너스 없는 모노크롬 x60 = 100%). 상시용 마스터 테이프는 제외합니다.",
-    reached: "달성", outOfReach: "도달 불가", from: "{p}부터",
+    reached: "달성", outOfReach: "도달 불가",
     unlocked: "스텁 {n}개: {r} 이미 달성했습니다.", noRoute: "{n}개에서 {t}개에 도달하는 조합이 없습니다.",
     notes: {ik: "즉시 300 + 매일 90", bpG: "폴리크롬 680 + 암호화 마스터 테이프 x4 (보상 완주 시)", bpP: "폴리크롬 880 + 암호화 마스터 테이프 x4 (보상 완주 시)", bpU: "폴리크롬 +200, +10레벨", gWel: "마스터 테이프 x2 + A급 W-엔진", gDaw: "10일 로그인 시 모노크롬 240 + 폴리크롬 760", gSin: "마스터 테이프 x5", gFav: "마스터 테이프 x5 + 암호화 마스터 테이프 x5", gExc: "암호화 마스터 테이프 x10", gGra: "암호화 마스터 테이프 x10 + 디니 x10,000"},
     tiers: [["에테르 배터리 x2", "에테르 배터리 x2"], ["조율 튜너", "조율 튜너 x1"], ["로프꾼 액세서리", "로프꾼 액세서리"], ["공진 코어 장치 x2", "공진 코어 장치 x2"], ["S급 W-엔진", "한정 S급 W-엔진 1개 선택"], ["S급 에이전트", "한정 S급 에이전트 1명 선택"], ["태양을 가져온 자 꾸미기", "태양을 가져온 자 배경화면·테마·명함"]],
-    foot: "가격, 모노크롬 보너스, 프리미엄 플랜 할인은 HoYoverse 공식 충전 센터 기준입니다 (2026-12-02 조회, 20개 통화 지원).iOS·Android 스토어 가격은 다를 수 있으며, 게임 외 충전은 게임에 로그인해 지급된 후 집계됩니다.\n통화는 시간대, 언어는 브라우저 설정으로 자동 선택됩니다 (직접 선택하면 고정).\n선물 구성과 구매 제한은 3.4 공식 상점 공지 기준입니다.\n리두 펀드 가치는 보상을 끝까지 받는 것을 전제로 합니다 (암호화 마스터 테이프 x4).\n복귀자·신규 전용 상품은 제외했습니다.\n패키지 아이콘은 충전 센터, 이벤트 이미지는 zenless.hoyoverse.com의 3.4 공식 공지에서 가져왔으며 게임 에셋의 권리는 HoYoverse에 있습니다.\n비공식 팬 도구이며 Claude Code로 제작했습니다.",
+    sources: "출처 및 전제", foot: "가격, 모노크롬 보너스, 프리미엄 플랜 할인은 HoYoverse 공식 충전 센터 기준입니다 (2026-12-02 조회, 20개 통화 지원).\niOS·Android 스토어 가격은 다를 수 있으며, 게임 외 충전은 게임에 로그인해 지급된 후 집계됩니다.\n통화는 시간대, 언어는 브라우저 설정으로 자동 선택됩니다 (직접 선택하면 고정).\n선물 구성과 구매 제한은 3.4 공식 상점 공지 기준입니다.\n리두 펀드 가치는 보상을 끝까지 받는 것을 전제로 합니다 (암호화 마스터 테이프 x4).\n복귀자·신규 전용 상품은 제외했습니다.\n패키지 아이콘은 충전 센터, 이벤트 이미지는 zenless.hoyoverse.com의 3.4 공식 공지에서 가져왔으며 게임 에셋의 권리는 HoYoverse에 있습니다.\n비공식 팬 도구이며 Claude Code로 제작했습니다.",
   },
   "zh-TW": {
     langName: "繁體中文", title: "點映返禮規劃", tag: "絕區零 3.4", docTitle: "絕區零 3.4 點映返禮 計算器",
@@ -326,11 +337,11 @@ const T = {
    
     thBuy: "購買", thQty: "數量", thPrice: "價格", thStubs: "票根", thPulls: "抽數", total: "合計",
     modeRoute: "最佳路線", presets: "從預設方案開始", thTapes: "母帶", legEnc: "加密母帶", custom: "自訂方案", yourPlan: "我的方案", clear: "清除", goalShort: "距離目標還差{n}紀念票根", goalSpare: "已達成目標，多出{n}紀念票根", ikPickLabel: "購買會員數", today: "今日上限", preferLimited: "優先限時禮包", hintPreferLimited: "最划算路線先買通行證與限時禮包", hintCountStd: "同分時選常駐母帶較多者（抽數只算限定）", countStd: "計入常駐原裝母帶", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽數", legMono: "菲林底片", legStd: "常駐抽數", legIk: "會員", tapeCredit: "母帶圖示取自genshin-builds.com的遊戲資料擷取。", effNote: "卡片右上角的%為可用於限定調頻的抽數相對花費的效率（無加贈的菲林底片×60＝100%），不計常駐用原裝母帶。",
-    reached: "已達成", outOfReach: "無法達成", from: "{p}起",
+    reached: "已達成", outOfReach: "無法達成",
     unlocked: "已有{n}紀念票根：{r}已解鎖。", noRoute: "從{n}無法湊到{t}紀念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋加密母帶×4（獎勵全領）", bpP: "菲林880＋加密母帶×4（獎勵全領）", bpU: "菲林+200，+10級", gWel: "原裝母帶×2＋A級音擎", gDaw: "登入10天得菲林底片240＋菲林760", gSin: "原裝母帶×5", gFav: "原裝母帶×5＋加密母帶×5", gExc: "加密母帶×10", gGra: "加密母帶×10＋丁尼×10,000"},
     tiers: [["以太電池×2", "以太電池×2"], ["調律校音器", "調律校音器×1"], ["繩匠飾品", "繩匠飾品"], ["諧振核心儀×2", "諧振核心儀×2"], ["S級音擎", "自選限定S級音擎1個"], ["S級代理人", "自選限定S級代理人1位"], ["挽晝裝扮", "挽晝動態桌布·主題·名片"]],
-    foot: "價格、菲林底片加贈與典藏計劃折扣取自HoYoverse官方儲值中心（2026-12-02取得，支援20種幣別）。\niOS與Android商店價格可能不同；遊戲外儲值需登入遊戲到帳後才會計入。\n幣別依時區、語言依瀏覽器自動選擇（手動選擇後固定）。\n禮盒內容與限購依3.4官方商店公告。\n麗都城募的價值以領完全部獎勵計算（加密母帶×4）。\n回歸與新玩家限定商品不列入。\n禮包圖示取自儲值中心，活動圖片取自zenless.hoyoverse.com的3.4官方公告；遊戲素材版權歸HoYoverse所有。\n非官方粉絲工具，使用Claude Code製作。",
+    sources: "資料來源與假設", foot: "價格、菲林底片加贈與典藏計劃折扣取自HoYoverse官方儲值中心（2026-12-02取得，支援20種幣別）。\niOS與Android商店價格可能不同；遊戲外儲值需登入遊戲到帳後才會計入。\n幣別依時區、語言依瀏覽器自動選擇（手動選擇後固定）。\n禮盒內容與限購依3.4官方商店公告。\n麗都城募的價值以領完全部獎勵計算（加密母帶×4）。\n回歸與新玩家限定商品不列入。\n禮包圖示取自儲值中心，活動圖片取自zenless.hoyoverse.com的3.4官方公告；遊戲素材版權歸HoYoverse所有。\n非官方粉絲工具，使用Claude Code製作。",
   },
   "zh-CN": {
     langName: "简体中文", title: "点映返礼规划", tag: "绝区零 3.4", docTitle: "绝区零 3.4 点映返礼 计算器",
@@ -347,11 +358,11 @@ const T = {
    
     thBuy: "购买", thQty: "数量", thPrice: "价格", thStubs: "票根", thPulls: "抽数", total: "合计",
     modeRoute: "最佳路线", presets: "从预设方案开始", thTapes: "母带", legEnc: "加密母带", custom: "自定义方案", yourPlan: "我的方案", clear: "清除", goalShort: "距离目标还差{n}纪念票根", goalSpare: "已达成目标，多出{n}纪念票根", ikPickLabel: "购买会员数", today: "今日上限", preferLimited: "优先限时礼包", hintPreferLimited: "最划算路线先买通行证与限时礼包", hintCountStd: "同分时选常驻母带较多者（抽数只算限定）", countStd: "计入常驻原装母带", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽数", legMono: "菲林底片", legStd: "常驻抽数", legIk: "会员", tapeCredit: "母带图标取自genshin-builds.com的游戏数据提取。", effNote: "卡片右上角的%为可用于限定调频的抽数相对花费的效率（无加赠的菲林底片×60＝100%），不计常驻用原装母带。",
-    reached: "已达成", outOfReach: "无法达成", from: "{p}起",
+    reached: "已达成", outOfReach: "无法达成",
     unlocked: "已有{n}纪念票根：{r}已解锁。", noRoute: "从{n}无法凑到{t}纪念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋加密母带×4（奖励全领）", bpP: "菲林880＋加密母带×4（奖励全领）", bpU: "菲林+200，+10级", gWel: "原装母带×2＋A级音擎", gDaw: "登录10天得菲林底片240＋菲林760", gSin: "原装母带×5", gFav: "原装母带×5＋加密母带×5", gExc: "加密母带×10", gGra: "加密母带×10＋丁尼×10,000"},
     tiers: [["以太电池×2", "以太电池×2"], ["调律校音器", "调律校音器×1"], ["绳匠饰品", "绳匠饰品"], ["谐振核心仪×2", "谐振核心仪×2"], ["S级音擎", "自选限定S级音擎1个"], ["S级代理人", "自选限定S级代理人1位"], ["挽昼装扮", "挽昼动态壁纸·主题·名片"]],
-    foot: "价格、菲林底片加赠与典藏计划折扣取自HoYoverse官方充值中心（2026-12-02获取，支持20种币种）。\niOS与Android商店价格可能不同；游戏外充值需登录游戏到账后才会计入。\n币种按时区、语言按浏览器自动选择（手动选择后固定）。\n礼盒内容与限购依3.4官方商店公告。\n丽都城募的价值以领完全部奖励计算（加密母带×4）。\n回归与新玩家限定商品不列入。\n礼包图标取自充值中心，活动图片取自zenless.hoyoverse.com的3.4官方公告；游戏素材版权归HoYoverse所有。\n非官方粉丝工具，使用Claude Code制作。",
+    sources: "数据来源与假设", foot: "价格、菲林底片加赠与典藏计划折扣取自HoYoverse官方充值中心（2026-12-02获取，支持20种币种）。\niOS与Android商店价格可能不同；游戏外充值需登录游戏到账后才会计入。\n币种按时区、语言按浏览器自动选择（手动选择后固定）。\n礼盒内容与限购依3.4官方商店公告。\n丽都城募的价值以领完全部奖励计算（加密母带×4）。\n回归与新玩家限定商品不列入。\n礼包图标取自充值中心，活动图片取自zenless.hoyoverse.com的3.4官方公告；游戏素材版权归HoYoverse所有。\n非官方粉丝工具，使用Claude Code制作。",
   },
 };
 
@@ -386,7 +397,7 @@ const state = {
 };
 
 const num = id => Math.max(0, Number(document.getElementById(id).value) || 0);
-const fmt = n => n.toLocaleString("en-US");
+const fmt = n => n.toLocaleString(state.lang);
 const CURRENCIES = {"USD":{"symbol":"US$","prices":{"ik":499,"bpG":999,"bpP":1999,"bpU":1199,"gDaw":399,"gGra":1499,"gWel":99,"gSin":499,"gFav":999,"gExc":1499,"m60":99,"m300":499,"m980":1499,"m1980":2999,"m3280":4999,"m6480":9999},"was":{"bpP":2198}},"JPY":{"symbol":"JP¥","prices":{"ik":61000,"bpG":122000,"bpP":248000,"bpU":148000,"gDaw":49000,"gGra":184000,"gWel":12000,"gSin":61000,"gFav":122000,"gExc":184000,"m60":12000,"m300":61000,"m980":184000,"m1980":368000,"m3280":610000,"m6480":1200000},"was":{"bpP":270000}},"EUR":{"symbol":"€","prices":{"ik":599,"bpG":999,"bpP":2099,"bpU":1299,"gDaw":399,"gGra":1799,"gWel":99,"gSin":599,"gFav":999,"gExc":1799,"m60":99,"m300":599,"m980":1799,"m1980":3499,"m3280":5999,"m6480":9999},"was":{"bpP":2298}},"GBP":{"symbol":"£","prices":{"ik":499,"bpG":999,"bpP":1999,"bpU":1199,"gDaw":399,"gGra":1499,"gWel":99,"gSin":499,"gFav":999,"gExc":1499,"m60":99,"m300":499,"m980":1499,"m1980":2999,"m3280":4999,"m6480":9999},"was":{"bpP":2198}},"AUD":{"symbol":"AU$","prices":{"ik":799,"bpG":1499,"bpP":2999,"bpU":1799,"gDaw":599,"gGra":2299,"gWel":149,"gSin":799,"gFav":1499,"gExc":2299,"m60":149,"m300":799,"m980":2299,"m1980":4699,"m3280":7999,"m6480":14999},"was":{"bpP":3298}},"CAD":{"symbol":"CA$","prices":{"ik":679,"bpG":1299,"bpP":2499,"bpU":1499,"gDaw":519,"gGra":1999,"gWel":129,"gSin":679,"gFav":1299,"gExc":1999,"m60":129,"m300":679,"m980":1999,"m1980":3899,"m3280":6799,"m6480":12999},"was":{"bpP":2798}},"SGD":{"symbol":"S$","prices":{"ik":698,"bpG":1498,"bpP":2998,"bpU":1798,"gDaw":598,"gGra":2198,"gWel":148,"gSin":698,"gFav":1498,"gExc":2198,"m60":148,"m300":698,"m980":2198,"m1980":4298,"m3280":7398,"m6480":14998},"was":{"bpP":3296}},"HKD":{"symbol":"HK$","prices":{"ik":3800,"bpG":7800,"bpP":14800,"bpU":8800,"gDaw":3200,"gGra":11800,"gWel":800,"gSin":3800,"gFav":7800,"gExc":11800,"m60":800,"m300":3800,"m980":11800,"m1980":22800,"m3280":38800,"m6480":78800},"was":{"bpP":16600}},"TWD":{"symbol":"NT$","prices":{"ik":17000,"bpG":33000,"bpP":67000,"bpU":39000,"gDaw":13000,"gGra":49000,"gWel":3300,"gSin":17000,"gFav":33000,"gExc":49000,"m60":3300,"m300":17000,"m980":49000,"m1980":99000,"m3280":169000,"m6480":329000},"was":{"bpP":72000}},"KRW":{"symbol":"₩","prices":{"ik":590000,"bpG":1200000,"bpP":2500000,"bpU":1500000,"gDaw":490000,"gGra":1900000,"gWel":120000,"gSin":590000,"gFav":1200000,"gExc":1900000,"m60":120000,"m300":590000,"m980":1900000,"m1980":3700000,"m3280":6500000,"m6480":11900000},"was":{"bpP":2700000}},"CNY":{"symbol":"CN¥","prices":{"ik":3000,"bpG":6800,"bpP":12800,"bpU":7800,"gDaw":2400,"gGra":9800,"gWel":600,"gSin":3000,"gFav":6800,"gExc":9800,"m60":600,"m300":3000,"m980":9800,"m1980":19800,"m3280":32800,"m6480":64800},"was":{"bpP":14600}},"MYR":{"symbol":"RM","prices":{"ik":1990,"bpG":3990,"bpP":7990,"bpU":4990,"gDaw":1790,"gGra":5990,"gWel":490,"gSin":1990,"gFav":3990,"gExc":5990,"m60":490,"m300":1990,"m980":5990,"m1980":12990,"m3280":19990,"m6480":39990},"was":{"bpP":8980}},"THB":{"symbol":"฿","prices":{"ik":17900,"bpG":34900,"bpP":72900,"bpU":42900,"gDaw":13900,"gGra":54900,"gWel":3500,"gSin":17900,"gFav":34900,"gExc":54900,"m60":3500,"m300":17900,"m980":54900,"m1980":110000,"m3280":180000,"m6480":370000},"was":{"bpP":77800}},"IDR":{"symbol":"IDR","prices":{"ik":7900000,"bpG":15900000,"bpP":32900000,"bpU":19900000,"gDaw":6500000,"gGra":24900000,"gWel":1600000,"gSin":7900000,"gFav":15900000,"gExc":24900000,"m60":1600000,"m300":7900000,"m980":24900000,"m1980":47900000,"m3280":79900000,"m6480":159900000},"was":{"bpP":35800000}},"PHP":{"symbol":"₱","prices":{"ik":29900,"bpG":49900,"bpP":99900,"bpU":69900,"gDaw":19900,"gGra":79900,"gWel":4900,"gSin":29900,"gFav":49900,"gExc":79900,"m60":4900,"m300":29900,"m980":79900,"m1980":179000,"m3280":299000,"m6480":499000},"was":{"bpP":119800}},"VND":{"symbol":"₫","prices":{"ik":10900000,"bpG":21900000,"bpP":44900000,"bpU":24900000,"gDaw":8900000,"gGra":32900000,"gWel":2200000,"gSin":10900000,"gFav":21900000,"gExc":32900000,"m60":2200000,"m300":10900000,"m980":32900000,"m1980":69900000,"m3280":109900000,"m6480":219900000},"was":{"bpP":46800000}},"INR":{"symbol":"₹","prices":{"ik":49900,"bpG":99900,"bpP":199900,"bpU":119900,"gDaw":39900,"gGra":149900,"gWel":9900,"gSin":49900,"gFav":99900,"gExc":149900,"m60":9900,"m300":49900,"m980":149900,"m1980":299900,"m3280":499900,"m6480":990000},"was":{"bpP":219800}},"BRL":{"symbol":"R$","prices":{"ik":2490,"bpG":4990,"bpP":9990,"bpU":5990,"gDaw":1990,"gGra":7990,"gWel":490,"gSin":2490,"gFav":4990,"gExc":7990,"m60":490,"m300":2490,"m980":7990,"m1980":14990,"m3280":24990,"m6480":49990},"was":{"bpP":10980}},"MXN":{"symbol":"MEX$","prices":{"ik":9900,"bpG":19900,"bpP":39900,"bpU":24900,"gDaw":7900,"gGra":29900,"gWel":1900,"gSin":9900,"gFav":19900,"gExc":29900,"m60":1900,"m300":9900,"m980":29900,"m1980":59900,"m3280":99900,"m6480":199900},"was":{"bpP":44800}},"RUB":{"symbol":"₽","prices":{"ik":44900,"bpG":89900,"bpP":179000,"bpU":99900,"gDaw":35900,"gGra":139000,"gWel":9900,"gSin":44900,"gFav":89900,"gExc":139000,"m60":9900,"m300":44900,"m980":139000,"m1980":279000,"m3280":469000,"m6480":899000},"was":{"bpP":189800}}};
 const WHOLE_UNITS = new Set(["JPY","KRW","VND","IDR"]);
 const ZONE_CURRENCY = [
@@ -410,7 +421,7 @@ function detectCurrency(){
 }
 const money = n => {
   const digits = WHOLE_UNITS.has(state.currency) ? 0 : 2;
-  return CURRENCIES[state.currency].symbol + (n / 100).toLocaleString("en-US", {minimumFractionDigits:digits, maximumFractionDigits:digits});
+  return CURRENCIES[state.currency].symbol + (n / 100).toLocaleString(state.lang, {minimumFractionDigits:digits, maximumFractionDigits:digits});
 };
 function applyCurrency(){
   const cur = CURRENCIES[state.currency];
@@ -649,21 +660,30 @@ function mergePlans(entries){
   return out;
 }
 
+const solved = {context:"", plans:new Map()};
+function solveCached(need, items, costTo){
+  const context = JSON.stringify([state.currency, state.preferLimited, state.countStd, state.owned, state.double, items.map(i => [i.id, i.max])]);
+  if(context !== solved.context){ solved.context = context; solved.plans.clear(); }
+  if(!solved.plans.has(need)) solved.plans.set(need, solve(need, items, costTo(need)));
+  return solved.plans.get(need);
+}
+
 function calculate(){
   applyCurrency();
   const earned = earnedStubs();
   renderControls();
   const items = buyable();
   const costTo = costTable(items, 15000 - earned);
-  const cheapest = {};
-  for(const tier of TIERS){
-    const c = costTo(tier.stubs - earned);
-    cheapest[tier.stubs] = c === Infinity ? null : c;
-  }
   const need = state.target - earned;
-  state.plans = need > 0 ? solve(need, items, costTo(need)) : [];
+  state.plans = need > 0 ? solveCached(need, items, costTo) : [];
   if(state.selected >= state.plans.length) state.selected = 0;
-  renderTabs(cheapest);
+  const routePrice = {};
+  for(const tier of TIERS){
+    const short = tier.stubs - earned;
+    const plans = short > 0 ? solveCached(short, items, costTo) : [];
+    routePrice[tier.stubs] = short <= 0 ? 0 : plans.length ? plans[0].price : null;
+  }
+  renderTabs(routePrice);
   if(state.custom) renderCustom();
   else renderResult(need, earned);
   renderShop();
@@ -673,11 +693,11 @@ function calculate(){
 let timer;
 const recalc = () => { clearTimeout(timer); timer = setTimeout(calculate, 60); };
 
-function renderTabs(cheapest){
+function renderTabs(routePrice){
   const el = document.getElementById("tabs");
   el.innerHTML = TIERS.map(tier => {
-    const c = cheapest[tier.stubs];
-    const sub = c === 0 ? t("reached") : c == null ? t("outOfReach") : t("from", {p: money(c)});
+    const price = routePrice[tier.stubs];
+    const sub = price === 0 ? t("reached") : price == null ? t("outOfReach") : money(price);
     return `<button class="tab ${tier.stubs === state.target ? "on" : ""}" data-tier="${tier.stubs}"><span><span class="n">${fmt(tier.stubs)}</span><span class="rwd">${tierShort(tier)}</span><span class="y">${sub}</span></span></button>`;
   }).join("");
   el.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.target = Number(b.dataset.tier); state.selected = 0; calculate(); });
