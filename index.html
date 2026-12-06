@@ -101,9 +101,10 @@ button.card:hover{border-color:#55555c}
 .cols>div{min-width:0;overflow-x:auto}
 .cols.custom>.tally{overflow:visible;position:sticky;top:12px;align-self:start}
 @media (max-width:900px){.cols.custom>.tally{order:-1;position:static}}
-.controls [hidden]{display:none}
+.controls>[hidden]{visibility:hidden}
 .qty{width:56px;min-width:52px;padding:5px 6px;text-align:right}
-@media (max-width:560px){.cols table{font-size:12px}.cols th,.cols td{padding:6px 3px}.cols .col-stubs{display:none}.cols .sub-stubs{display:block}.cols.custom .unit-eff{display:none}.cols.custom .qty{width:44px;min-width:44px}.cols .tape{margin-left:4px}.cols .tape img{width:14px;height:14px}tfoot td{font-size:13px}}
+.qty.earned-qty{width:84px}
+@media (max-width:560px){.cols table{font-size:12px}.cols th,.cols td{padding:6px 3px}.cols .col-stubs{display:none}.cols .sub-stubs{display:block}.cols.custom .unit-eff{display:none}.cols.custom .qty{width:44px;min-width:44px}.cols.custom .qty.earned-qty{width:76px}.cols .tape{margin-left:4px}.cols .tape img{width:14px;height:14px}tfoot td{font-size:13px}}
 .sub-stubs{display:none;font-size:11px;color:var(--dim)}
 tr.picked td:first-child{color:var(--acc);font-weight:700}
 .tally-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -120,8 +121,7 @@ tr.picked td:first-child{color:var(--acc);font-weight:700}
 .alt.mine{cursor:default}
 .alt .rate{color:#ff4a1c;font-family:"Arial Black",Impact,sans-serif;font-style:italic}
 .seg.mode{flex:none;order:2}
-.stephead>.controls{order:3;flex-basis:100%}
-.stephead>.controls:not(:has(>:not([hidden]))){display:none}
+.stephead>.controls{order:3;flex-basis:100%;justify-content:flex-end}
 tfoot td{white-space:nowrap}
 .seg.mode button{flex:none;padding:6px 14px;font-weight:700;transform:skewX(-12deg)}
 .seg.mode button>span{display:inline-block;transform:skewX(12deg)}
@@ -647,7 +647,7 @@ function calculate(){
   state.plans = need > 0 ? solve(need, items, costTo(need)) : [];
   if(state.selected >= state.plans.length) state.selected = 0;
   renderTabs(cheapest);
-  if(state.custom) renderCustom(earned);
+  if(state.custom) renderCustom();
   else renderResult(need, earned);
   renderShop();
   save();
@@ -829,7 +829,7 @@ function normalizeCustom(items, changed){
   }
   state.customQty = q;
 }
-function renderCustom(earned){
+function renderCustom(){
   const items = buyable(ikMaxBuyable());
   normalizeCustom(items);
   const rate = it => (valueFor(it, 1) + (it.std || 0) / 1e6) / it.price;
@@ -844,11 +844,11 @@ function renderCustom(earned){
   el.innerHTML = `
     <div class="cols custom">
       <div>
-        <table><thead>${lineHead()}</thead><tbody>${rows}</tbody></table>
+        <table><thead>${lineHead()}</thead><tbody>${earnedRow()}${rows}</tbody></table>
       </div>
       <div class="tally" id="tally"></div>
     </div>`;
-  const inputs = [...el.querySelectorAll(".qty")];
+  const inputs = [...el.querySelectorAll(".qty[data-id]")];
   const sync = () => {
     for(const input of inputs){
       const q = state.customQty[input.dataset.id];
@@ -861,15 +861,28 @@ function renderCustom(earned){
       state.customQty[input.dataset.id] = Number(input.value);
       normalizeCustom(items, input.dataset.id);
       sync();
-      renderTally(items, earned);
+      renderTally(items);
       save();
     };
     input.addEventListener("input", () => { if(input.value !== "") apply(); });
     input.addEventListener("change", apply);
   }
-  renderTally(items, earned);
+  const earnedInput = document.getElementById("customEarned");
+  earnedInput.addEventListener("input", () => {
+    if(earnedInput.value === "") return;
+    document.getElementById("earned").value = earnedInput.value;
+    renderTally(items);
+    save();
+  });
+  earnedInput.addEventListener("change", () => {
+    document.getElementById("earned").value = earnedInput.value || 0;
+    calculate();
+  });
+  renderTally(items);
 }
-function renderTally(items, earned){
+const earnedRow = () => `<tr class="earned"><td>${t("stubsEarned")}</td><td colspan="6"><input type="number" class="qty earned-qty" id="customEarned" min="0" step="10" value="${earnedStubs()}" aria-label="${t("stubsEarned")}"></td></tr>`;
+function renderTally(items){
+  const earned = earnedStubs();
   const plan = planFromLines(items.map(it => ({it, q:state.customQty[it.id]})));
   const total = Math.min(15000, earned + plan.stubs);
   const reached = total >= state.target;
@@ -888,10 +901,10 @@ function renderTally(items, earned){
       <div class="alt on mine"><span class="alt-top"><span class="amt">${money(plan.price)}</span><span class="rate">${rateText(plan.value, plan.price)}</span></span>${planStats(plan)}</div>
     </div>
     ${presets ? `<h3 class="sec">${t("presets")}</h3><div class="alts">${presets}</div>` : ""}`;
-  document.getElementById("customClear").onclick = () => { state.customQty = {}; renderCustom(earned); save(); };
+  document.getElementById("customClear").onclick = () => { state.customQty = {}; renderCustom(); save(); };
   el.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
     state.customQty = qtyFromPlan(state.plans[Number(b.dataset.preset)]);
-    renderCustom(earned);
+    renderCustom();
     save();
   });
 }
