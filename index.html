@@ -39,6 +39,8 @@ h1 .tag{background:var(--acc);color:var(--acc-ink);padding:2px 12px;border-radiu
 #ikPickArt{object-fit:contain;border-radius:0}
 .controls select{background:#0f0f11;border:2px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px;font:inherit}
 .controls input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc)}
+.opt{display:flex;flex-direction:column;line-height:1.25}
+.opt small{font-size:11px;color:var(--dim)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .toggles{display:flex;gap:10px;flex-wrap:wrap}
 .cur{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px}
@@ -226,8 +228,8 @@ td.tapes{white-space:nowrap}
       <h2><span class="num">3</span><span data-t="step3"></span></h2>
       <div class="controls">
         <label id="ikPickWrap"><img id="ikPickArt" alt=""><span data-t="ikPickLabel"></span> <select id="ikPick"></select></label>
-        <label id="preferLimitedWrap"><input type="checkbox" id="preferLimited"> <span data-t="preferLimited"></span></label>
-        <label id="countStdWrap"><input type="checkbox" id="countStd"> <span data-t="countStd"></span></label>
+        <label id="preferLimitedWrap"><input type="checkbox" id="preferLimited"> <span class="opt"><span data-t="preferLimited"></span><small data-t="hintPreferLimited"></small></span></label>
+        <label id="countStdWrap"><input type="checkbox" id="countStd"> <span class="opt"><span data-t="countStd"></span><small data-t="hintCountStd"></small></span></label>
       </div>
       <div class="seg mode" id="modeSeg"><button type="button" data-mode="route"><span data-t="modeRoute"></span></button><button type="button" data-mode="custom"><span data-t="custom"></span></button></div>
     </div>
@@ -260,7 +262,7 @@ const T = {
     notBought: "Not bought", bought: "Bought", boughtOf: "Bought {a}/{b}", limitTap: "Limit {n}, tap to count",
    
     thBuy: "Buy", thQty: "Qty", thPrice: "Price", thStubs: "Stubs", thPulls: "Pulls", total: "Total",
-    modeRoute: "Optimal route", presets: "Start from a preset", thTapes: "Tapes", legEnc: "Encrypted Master Tapes", custom: "Custom plan", yourPlan: "Your plan", clear: "Clear", goalShort: "{n} stubs short of the goal", goalSpare: "Goal reached, {n} stubs to spare", ikPickLabel: "Inter-Knot to purchase", today: "max today", preferLimited: "Prefer limited-time packs", countStd: "Count standard Master Tapes", alternatives: "Alternatives", cheapest: "cheapest", best: "best value", tagMono: "most Monochrome", legPulls: "Limited pulls", legMono: "Monochrome", legStd: "Standard pulls", legIk: "Inter-Knot", tapeCredit: "Tape icons come from the game-data extracts on genshin-builds.com.", effNote: "The % on each card is its limited-banner pulls per spend, with Monochrome ×60 at no bonus as 100%. Standard Master Tapes are left out.",
+    modeRoute: "Optimal route", presets: "Start from a preset", thTapes: "Tapes", legEnc: "Encrypted Master Tapes", custom: "Custom plan", yourPlan: "Your plan", clear: "Clear", goalShort: "{n} stubs short of the goal", goalSpare: "Goal reached, {n} stubs to spare", ikPickLabel: "Inter-Knot to purchase", today: "max today", preferLimited: "Prefer limited-time packs", hintPreferLimited: "Best value buys passes and limited packs first", hintCountStd: "Breaks ties toward more standard tapes; pulls stay limited", countStd: "Count standard Master Tapes", alternatives: "Alternatives", cheapest: "cheapest", best: "best value", tagMono: "most Monochrome", legPulls: "Limited pulls", legMono: "Monochrome", legStd: "Standard pulls", legIk: "Inter-Knot", tapeCredit: "Tape icons come from the game-data extracts on genshin-builds.com.", effNote: "The % on each card is its limited-banner pulls per spend, with Monochrome ×60 at no bonus as 100%. Standard Master Tapes are left out.",
     reached: "reached", outOfReach: "out of reach", from: "from {p}",
     unlocked: "You're at {n} stubs: {r} is already unlocked.", noRoute: "Nothing in the shop reaches {t} stubs from {n}.",
     notes: {ik: "300 now + 90/day", bpG: "680 Polychrome + 4 Encrypted Master Tapes (maxed track)", bpP: "880 Polychrome + 4 Encrypted Master Tapes (maxed track)", bpU: "+200 Polychrome, +10 levels", gWel: "2 Master Tapes + A-Rank W-Engine", gDaw: "240 Monochrome + 760 Polychrome over 10 logins", gSin: "5 Master Tapes", gFav: "5 Master + 5 Encrypted Master Tapes", gExc: "10 Encrypted Master Tapes", gGra: "10 Encrypted Master Tapes + 10,000 Dennies"},
@@ -281,7 +283,7 @@ const T = {
     notBought: "未購入", bought: "購入済み", boughtOf: "購入済み {a}/{b}", limitTap: "上限{n}回・タップで加算",
    
     thBuy: "購入", thQty: "数量", thPrice: "価格", thStubs: "記念チケット", thPulls: "回数", total: "合計",
-    modeRoute: "最適ルート", presets: "プリセットから始める", thTapes: "テープ", legEnc: "暗号化マスターテープ", custom: "カスタムプラン", yourPlan: "あなたのプラン", clear: "クリア", goalShort: "目標まであと{n}枚", goalSpare: "目標達成（{n}枚の余り）", ikPickLabel: "購入する会員権", today: "本日上限", preferLimited: "期間限定パックを優先", countStd: "恒常マスターテープも数える", alternatives: "他の候補", cheapest: "最安", best: "コスパ最良", tagMono: "モノクローム最多", legPulls: "限定回数", legMono: "モノクローム", legStd: "恒常回数", legIk: "会員権", tapeCredit: "テープのアイコンはgenshin-builds.comのゲームデータ抽出によるものです。", effNote: "カード右上の%は、限定調律に使える回数の購入額あたりの効率です（ボーナスなしのモノクローム×60＝100%）。恒常用マスターテープは含みません。",
+    modeRoute: "最適ルート", presets: "プリセットから始める", thTapes: "テープ", legEnc: "暗号化マスターテープ", custom: "カスタムプラン", yourPlan: "あなたのプラン", clear: "クリア", goalShort: "目標まであと{n}枚", goalSpare: "目標達成（{n}枚の余り）", ikPickLabel: "購入する会員権", today: "本日上限", preferLimited: "期間限定パックを優先", hintPreferLimited: "コスパ最良でパスと限定パックを先に購入", hintCountStd: "同点なら恒常テープが多い方へ（ガチャ数は限定のみ）", countStd: "恒常マスターテープも数える", alternatives: "他の候補", cheapest: "最安", best: "コスパ最良", tagMono: "モノクローム最多", legPulls: "限定回数", legMono: "モノクローム", legStd: "恒常回数", legIk: "会員権", tapeCredit: "テープのアイコンはgenshin-builds.comのゲームデータ抽出によるものです。", effNote: "カード右上の%は、限定調律に使える回数の購入額あたりの効率です（ボーナスなしのモノクローム×60＝100%）。恒常用マスターテープは含みません。",
     reached: "達成済み", outOfReach: "届きません", from: "{p}〜",
     unlocked: "記念チケット{n}枚：{r}は獲得済みです。", noRoute: "{n}枚から{t}枚に届く組み合わせがありません。",
     notes: {ik: "即時300＋毎日90", bpG: "ポリクローム680＋暗号化マスターテープ×4（報酬完走時）", bpP: "ポリクローム880＋暗号化マスターテープ×4（報酬完走時）", bpU: "ポリクローム+200・+10レベル", gWel: "マスターテープ×2＋A級音動機", gDaw: "10日ログインでモノクローム240＋ポリクローム760", gSin: "マスターテープ×5", gFav: "マスターテープ×5＋暗号化マスターテープ×5", gExc: "暗号化マスターテープ×10", gGra: "暗号化マスターテープ×10＋ディニー×10,000"},
@@ -302,7 +304,7 @@ const T = {
     notBought: "미구매", bought: "구매함", boughtOf: "구매 {a}/{b}", limitTap: "최대 {n}회, 탭하여 추가",
    
     thBuy: "구매", thQty: "수량", thPrice: "가격", thStubs: "스텁", thPulls: "횟수", total: "합계",
-    modeRoute: "최적 루트", presets: "프리셋에서 시작", thTapes: "테이프", legEnc: "암호화 마스터 테이프", custom: "직접 구성", yourPlan: "내 플랜", clear: "초기화", goalShort: "목표까지 {n}개 부족", goalSpare: "목표 달성, {n}개 남음", ikPickLabel: "구매할 회원", today: "오늘 최대", preferLimited: "기간 한정 패키지 우선", countStd: "상시 마스터 테이프 포함", alternatives: "다른 후보", cheapest: "최저가", best: "가성비 최고", tagMono: "모노크롬 최다", legPulls: "한정 횟수", legMono: "모노크롬", legStd: "상시 횟수", legIk: "회원", tapeCredit: "테이프 아이콘은 genshin-builds.com의 게임 데이터 추출본에서 가져왔습니다.", effNote: "카드 오른쪽 위 %는 한정 조율에 쓸 수 있는 뽑기 수의 지출 대비 효율입니다 (보너스 없는 모노크롬 x60 = 100%). 상시용 마스터 테이프는 제외합니다.",
+    modeRoute: "최적 루트", presets: "프리셋에서 시작", thTapes: "테이프", legEnc: "암호화 마스터 테이프", custom: "직접 구성", yourPlan: "내 플랜", clear: "초기화", goalShort: "목표까지 {n}개 부족", goalSpare: "목표 달성, {n}개 남음", ikPickLabel: "구매할 회원", today: "오늘 최대", preferLimited: "기간 한정 패키지 우선", hintPreferLimited: "가성비 최고 루트가 패스·한정 패키지를 먼저 구매", hintCountStd: "동률이면 상시 테이프가 많은 쪽으로 (뽑기 수는 한정만)", countStd: "상시 마스터 테이프 포함", alternatives: "다른 후보", cheapest: "최저가", best: "가성비 최고", tagMono: "모노크롬 최다", legPulls: "한정 횟수", legMono: "모노크롬", legStd: "상시 횟수", legIk: "회원", tapeCredit: "테이프 아이콘은 genshin-builds.com의 게임 데이터 추출본에서 가져왔습니다.", effNote: "카드 오른쪽 위 %는 한정 조율에 쓸 수 있는 뽑기 수의 지출 대비 효율입니다 (보너스 없는 모노크롬 x60 = 100%). 상시용 마스터 테이프는 제외합니다.",
     reached: "달성", outOfReach: "도달 불가", from: "{p}부터",
     unlocked: "스텁 {n}개: {r} 이미 달성했습니다.", noRoute: "{n}개에서 {t}개에 도달하는 조합이 없습니다.",
     notes: {ik: "즉시 300 + 매일 90", bpG: "폴리크롬 680 + 암호화 마스터 테이프 x4 (보상 완주 시)", bpP: "폴리크롬 880 + 암호화 마스터 테이프 x4 (보상 완주 시)", bpU: "폴리크롬 +200, +10레벨", gWel: "마스터 테이프 x2 + A급 W-엔진", gDaw: "10일 로그인 시 모노크롬 240 + 폴리크롬 760", gSin: "마스터 테이프 x5", gFav: "마스터 테이프 x5 + 암호화 마스터 테이프 x5", gExc: "암호화 마스터 테이프 x10", gGra: "암호화 마스터 테이프 x10 + 디니 x10,000"},
@@ -323,7 +325,7 @@ const T = {
     notBought: "未購買", bought: "已購買", boughtOf: "已購買 {a}/{b}", limitTap: "上限{n}次，點選計數",
    
     thBuy: "購買", thQty: "數量", thPrice: "價格", thStubs: "票根", thPulls: "抽數", total: "合計",
-    modeRoute: "最佳路線", presets: "從預設方案開始", thTapes: "母帶", legEnc: "加密母帶", custom: "自訂方案", yourPlan: "我的方案", clear: "清除", goalShort: "距離目標還差{n}紀念票根", goalSpare: "已達成目標，多出{n}紀念票根", ikPickLabel: "購買會員數", today: "今日上限", preferLimited: "優先限時禮包", countStd: "計入常駐原裝母帶", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽數", legMono: "菲林底片", legStd: "常駐抽數", legIk: "會員", tapeCredit: "母帶圖示取自genshin-builds.com的遊戲資料擷取。", effNote: "卡片右上角的%為可用於限定調頻的抽數相對花費的效率（無加贈的菲林底片×60＝100%），不計常駐用原裝母帶。",
+    modeRoute: "最佳路線", presets: "從預設方案開始", thTapes: "母帶", legEnc: "加密母帶", custom: "自訂方案", yourPlan: "我的方案", clear: "清除", goalShort: "距離目標還差{n}紀念票根", goalSpare: "已達成目標，多出{n}紀念票根", ikPickLabel: "購買會員數", today: "今日上限", preferLimited: "優先限時禮包", hintPreferLimited: "最划算路線先買通行證與限時禮包", hintCountStd: "同分時選常駐母帶較多者（抽數只算限定）", countStd: "計入常駐原裝母帶", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽數", legMono: "菲林底片", legStd: "常駐抽數", legIk: "會員", tapeCredit: "母帶圖示取自genshin-builds.com的遊戲資料擷取。", effNote: "卡片右上角的%為可用於限定調頻的抽數相對花費的效率（無加贈的菲林底片×60＝100%），不計常駐用原裝母帶。",
     reached: "已達成", outOfReach: "無法達成", from: "{p}起",
     unlocked: "已有{n}紀念票根：{r}已解鎖。", noRoute: "從{n}無法湊到{t}紀念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋加密母帶×4（獎勵全領）", bpP: "菲林880＋加密母帶×4（獎勵全領）", bpU: "菲林+200，+10級", gWel: "原裝母帶×2＋A級音擎", gDaw: "登入10天得菲林底片240＋菲林760", gSin: "原裝母帶×5", gFav: "原裝母帶×5＋加密母帶×5", gExc: "加密母帶×10", gGra: "加密母帶×10＋丁尼×10,000"},
@@ -344,7 +346,7 @@ const T = {
     notBought: "未购买", bought: "已购买", boughtOf: "已购买 {a}/{b}", limitTap: "上限{n}次，点选计数",
    
     thBuy: "购买", thQty: "数量", thPrice: "价格", thStubs: "票根", thPulls: "抽数", total: "合计",
-    modeRoute: "最佳路线", presets: "从预设方案开始", thTapes: "母带", legEnc: "加密母带", custom: "自定义方案", yourPlan: "我的方案", clear: "清除", goalShort: "距离目标还差{n}纪念票根", goalSpare: "已达成目标，多出{n}纪念票根", ikPickLabel: "购买会员数", today: "今日上限", preferLimited: "优先限时礼包", countStd: "计入常驻原装母带", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽数", legMono: "菲林底片", legStd: "常驻抽数", legIk: "会员", tapeCredit: "母带图标取自genshin-builds.com的游戏数据提取。", effNote: "卡片右上角的%为可用于限定调频的抽数相对花费的效率（无加赠的菲林底片×60＝100%），不计常驻用原装母带。",
+    modeRoute: "最佳路线", presets: "从预设方案开始", thTapes: "母带", legEnc: "加密母带", custom: "自定义方案", yourPlan: "我的方案", clear: "清除", goalShort: "距离目标还差{n}纪念票根", goalSpare: "已达成目标，多出{n}纪念票根", ikPickLabel: "购买会员数", today: "今日上限", preferLimited: "优先限时礼包", hintPreferLimited: "最划算路线先买通行证与限时礼包", hintCountStd: "同分时选常驻母带较多者（抽数只算限定）", countStd: "计入常驻原装母带", alternatives: "其他方案", cheapest: "最便宜", best: "最划算", tagMono: "菲林底片最多", legPulls: "限定抽数", legMono: "菲林底片", legStd: "常驻抽数", legIk: "会员", tapeCredit: "母带图标取自genshin-builds.com的游戏数据提取。", effNote: "卡片右上角的%为可用于限定调频的抽数相对花费的效率（无加赠的菲林底片×60＝100%），不计常驻用原装母带。",
     reached: "已达成", outOfReach: "无法达成", from: "{p}起",
     unlocked: "已有{n}纪念票根：{r}已解锁。", noRoute: "从{n}无法凑到{t}纪念票根。",
     notes: {ik: "立即300＋每日90", bpG: "菲林680＋加密母带×4（奖励全领）", bpP: "菲林880＋加密母带×4（奖励全领）", bpU: "菲林+200，+10级", gWel: "原装母带×2＋A级音擎", gDaw: "登录10天得菲林底片240＋菲林760", gSin: "原装母带×5", gFav: "原装母带×5＋加密母带×5", gExc: "加密母带×10", gGra: "加密母带×10＋丁尼×10,000"},
