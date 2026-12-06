@@ -121,6 +121,17 @@ tr.picked td:first-child{color:var(--acc);font-weight:700}
 .goal.ok .bar span{background:var(--acc)}
 .goal-s{font-size:13px;color:var(--dim)}
 .alt.mine{cursor:default}
+.routebar{position:fixed;left:0;right:0;bottom:10px;z-index:20;margin:0 auto;width:calc(100% - 20px);max-width:720px;display:flex;align-items:center;gap:10px;background:rgba(17,17,20,.96);border:2px solid var(--acc);border-radius:14px;padding:8px 12px;color:var(--text);font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.6)}
+.routebar[hidden]{display:none}
+body.has-bar{padding-bottom:76px}
+.rb-label{display:flex;flex-direction:column;gap:3px;flex:none}
+.rb-main{display:flex;flex-direction:column;min-width:0}
+.rb-price{font-family:"Arial Black",Impact,sans-serif;font-style:italic;font-size:16px;color:var(--acc)}
+.rb-stubs{font-size:12px;color:var(--dim);white-space:nowrap}
+.rb-stubs.ok{color:var(--acc)}
+.rb-pulls{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;margin-left:auto;white-space:nowrap}
+.rb-pulls img{width:18px;height:18px;object-fit:contain}
+.rb-go{font-size:22px;line-height:1;color:var(--acc)}
 .alt .rate{color:#ff4a1c;font-family:"Arial Black",Impact,sans-serif;font-style:italic}
 .seg.mode{flex:none;order:2}
 .stephead>.controls{order:3;flex-basis:100%;justify-content:flex-end}
@@ -224,6 +235,7 @@ td.tapes{white-space:nowrap}
 
   <p class="foot" id="foot"></p>
 </div>
+<button type="button" class="routebar" id="routeBar" hidden></button>
 
 <script>
 const EVENT_END = new Date("2027-01-13T06:59:00+09:00");
@@ -896,6 +908,7 @@ function renderTally(items){
       <div class="alt on mine"><span class="alt-top"><span class="amt">${money(plan.price)}</span><span class="rate">${rateText(plan.value, plan.price)}</span></span>${planStats(plan)}</div>
     </div>
     ${presets ? `<h3 class="sec">${t("presets")}</h3><div class="alts">${presets}</div>` : ""}`;
+  setBar(`<span class="badge">${t("yourPlan")}</span>`, plan, total, el);
   document.getElementById("customClear").onclick = () => { state.customQty = {}; renderCustom(); save(); };
   el.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
     state.customQty = qtyFromPlan(state.plans[Number(b.dataset.preset)]);
@@ -903,9 +916,34 @@ function renderTally(items){
     save();
   });
 }
+const routeBar = document.getElementById("routeBar");
+let barAnchor = null, barInView = true;
+const barObserver = new IntersectionObserver(entries => { barInView = entries[entries.length - 1].isIntersecting; syncBar(); });
+function syncBar(){
+  const show = !!barAnchor && !barInView;
+  routeBar.hidden = !show;
+  document.body.classList.toggle("has-bar", show);
+}
+function setBar(label, plan, total, anchor){
+  barObserver.disconnect();
+  barAnchor = anchor;
+  if(anchor){
+    const reached = total >= state.target;
+    routeBar.innerHTML = `<span class="rb-label">${label}</span>
+      <span class="rb-main"><span class="rb-price">${money(plan.price)}</span><span class="rb-stubs ${reached ? "ok" : ""}">${fmt(total)} / ${t("stubs", {n: fmt(state.target)})}</span></span>
+      <span class="rb-pulls" title="${t("legPulls")}"><img src="${STAT_ICONS.pulls}" alt="">≈${pulls(plan.value)}</span>
+      <span class="rb-go" aria-hidden="true">›</span>`;
+    barInView = true;
+    barObserver.observe(anchor);
+  }
+  syncBar();
+}
+routeBar.addEventListener("click", () => document.querySelectorAll("section.step")[2].scrollIntoView({behavior:"smooth", block:"start"}));
+const tagBadges = plan => plan.tags.map(tag => `<span class="badge ${TAG_STYLE[tag].cls}">${t(TAG_STYLE[tag].label)}</span>`).join("");
 function renderResult(need, earned){
   const el = document.getElementById("result");
   const tier = TIERS.find(x => x.stubs === state.target);
+  setBar();
   if(need <= 0){ el.innerHTML = `<div class="empty">${t("unlocked", {n: fmt(earned), r: tierLong(tier)})}</div>`; return; }
   if(!state.plans.length){ el.innerHTML = `<div class="empty">${t("noRoute", {t: fmt(state.target), n: fmt(earned)})}</div>`; return; }
   const p = state.plans[state.selected];
@@ -928,6 +966,7 @@ function renderResult(need, earned){
       </div>
     </div>`;
   el.querySelectorAll(".alt").forEach(a => a.onclick = () => { state.selected = Number(a.dataset.i); renderResult(need, earned); renderShop(); });
+  setBar(tagBadges(p), p, total, el.querySelector("table"));
 }
 
 
