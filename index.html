@@ -107,6 +107,8 @@ tfoot td{border-bottom:none;border-top:2px solid var(--acc);font-family:"Arial B
 tr.earned td{color:var(--dim)}
 td.eff-cell{color:#ff4a1c;font-weight:800}
 tfoot .sm{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style:normal;font-size:11px;color:var(--dim)}
+tfoot .sm img,.std-extra img{width:14px;height:14px;object-fit:contain;vertical-align:-3px;margin-right:2px}
+.std-extra{font-size:12px;color:var(--dim);white-space:nowrap}
 .alts{display:flex;flex-direction:column;gap:6px}
 .alt{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:7px 10px;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:inherit;font:inherit;text-align:left}
 .alt-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -572,21 +574,20 @@ function solve(need, items, floor){
   const picks = strats.filter(s => best[s.key]).map(s => ({plan:best[s.key].plan, tag:s.key}));
   return dropDominated(mergePlans([...picks, ...top.map(x => ({plan:x.plan, tag:null}))])).slice(0, TOP_K);
 }
-const worth = p => p.value + (state.countStd ? p.std : 0);
-function dominates(better, worse){
-  if(better.price > worse.price || worth(better) < worth(worse)) return false;
-  if(state.preferLimited && better.limited < worse.limited) return false;
-  return true;
-}
+const bonusStd = p => state.countStd ? p.std : 0;
+const atLeastAsGood = (a, b) => a.price <= b.price && a.value >= b.value && bonusStd(a) >= bonusStd(b) &&
+  (!state.preferLimited || a.limited >= b.limited);
+const strictlyBetter = (a, b) => a.price < b.price || a.value > b.value || bonusStd(a) > bonusStd(b) ||
+  (state.preferLimited && a.limited > b.limited);
 function dropDominated(plans){
-  return plans.filter((plan, i) => i === 0 || !plans.some((other, j) => j !== i && dominates(other, plan) &&
-    (j < i || other.price < plan.price || worth(other) > worth(plan) || (state.preferLimited && other.limited > plan.limited))));
+  return plans.filter((plan, i) => i === 0 || !plans.some((other, j) => j !== i && atLeastAsGood(other, plan) &&
+    (j < i || strictlyBetter(other, plan))));
 }
 function strategies(){
   const lead = p => state.preferLimited ? [p.passes, p.limited] : [];
   return [
-    {key:"value", rank:p => [...lead(p), worth(p) / p.price, -p.price]},
-    {key:"cheap", rank:p => [-p.price, worth(p)]},
+    {key:"value", rank:p => [...lead(p), p.value / p.price, bonusStd(p), -p.price]},
+    {key:"cheap", rank:p => [-p.price, p.value, bonusStd(p)]},
     {key:"mono", rank:p => [p.mono / p.price, p.mono, -p.price]},
   ];
 }
@@ -768,6 +769,8 @@ function splitDouble(line){
   const first = valueFor(line.it, 1);
   return [{...line, q:1, value:first, doubled:true}, {...line, q:line.q - 1, value:line.value - first, doubled:false}];
 }
+const stdExtra = std => std ? ` <span class="std-extra"><img src="${STAT_ICONS.std}" alt="">+${pulls(std)}</span>` : "";
+const stdSplit = (limited, std) => `<img src="${STAT_ICONS.pulls}" alt="">${pulls(limited)} + <img src="${STAT_ICONS.std}" alt="">${pulls(std)}`;
 function renderResult(need, earned){
   const el = document.getElementById("result");
   const tier = TIERS.find(x => x.stubs === state.target);
@@ -775,9 +778,12 @@ function renderResult(need, earned){
   if(!state.plans.length){ el.innerHTML = `<div class="empty">${t("noRoute", {t: fmt(state.target), n: fmt(earned)})}</div>`; return; }
   const p = state.plans[state.selected];
   const total = Math.min(15000, earned + p.stubs);
-  const pullsPerSpend = l => l.value / (l.it.price * l.q);
+  const lineStd = l => state.countStd ? (l.it.std || 0) * l.q : 0;
+  const pullsPerSpend = l => (l.value + lineStd(l)) / (l.it.price * l.q);
   const rows = p.lines.flatMap(splitDouble).sort((a, b) => pullsPerSpend(b) - pullsPerSpend(a)).map(l => `<tr><td>${itemName(l.it)}${l.doubled ? ` <span style="color:var(--hot)">${t("double")}</span>` : ""}</td>
-    <td class="r">${l.q}</td><td class="r">${money(l.it.price * l.q)}</td><td class="r">${fmt(l.it.stubs * l.q)}</td><td class="r">${pulls(l.value)}</td><td class="r eff-cell">${rateText(l.value, l.it.price * l.q)}</td></tr>`).join("");
+    <td class="r">${l.q}</td><td class="r">${money(l.it.price * l.q)}</td><td class="r">${fmt(l.it.stubs * l.q)}</td><td class="r">${pulls(l.value)}${stdExtra(lineStd(l))}</td><td class="r eff-cell">${rateText(l.value + lineStd(l), l.it.price * l.q)}</td></tr>`).join("");
+  const planStd = bonusStd(p);
+  const totalSplit = planStd ? `<span class="sm">${stdSplit(p.value, planStd)}</span>` : "";
   const alts = state.plans.map((x,i) => {
     const badges = `<span class="tags">${x.tags.map(tag => `<span class="badge ${TAG_STYLE[tag].cls}">${t(TAG_STYLE[tag].label)}</span>`).join("")}</span>`;
     return `<button class="alt ${i === state.selected ? "on" : ""}" data-i="${i}">
@@ -790,7 +796,7 @@ function renderResult(need, earned){
         <table><thead><tr><th>${t("thBuy")}</th><th class="r">${t("thQty")}</th><th class="r">${t("thPrice")}</th><th class="r">${t("thStubs")}</th><th class="r">${t("thPulls")}</th><th class="r">%</th></tr></thead><tbody>${earned ? `<tr class="earned"><td>${t("stubsEarned")}</td><td></td><td></td><td class="r">${fmt(earned)}</td><td></td><td></td></tr>` : ""}${rows}</tbody>
           <tfoot><tr><td>${t("total")}</td><td></td><td class="r">${money(p.price)}</td>
           <td class="r">${fmt(total)}</td>
-          <td class="r">${pullsText(p.value)}</td><td class="r eff-cell">${rateText(p.value, p.price)}</td></tr></tfoot></table>
+          <td class="r">${pullsText(p.value + planStd)}${totalSplit}</td><td class="r eff-cell">${rateText(p.value + planStd, p.price)}</td></tr></tfoot></table>
       </div>
       <div>
         <h3 class="sec" style="margin-top:0">${t("alternatives")}</h3>
